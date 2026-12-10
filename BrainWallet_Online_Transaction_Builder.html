@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark light">
 
 <!-- =======================================================================
-  高级脑在线交易构建工具 V0.3.4 · 双网络 API 配置
+  高级脑在线交易构建工具 V0.3.5 · 双网络 API 配置
 
   在下方主控制脚本中搜索这两个变量即可修改服务器地址：
     const BTC_API_BASE = 'https://mempool.space/api';
@@ -14,8 +14,8 @@
   nextBTC 需要 funding_enabled=true，并要求 fee_estimates / funding_read_v1 / mempool_spend_guard 均为 true。
 ======================================================================= -->
 
-<title>高级脑在线交易构建工具 V0.3.4</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UeYhTn80O1OMOTCKziNO4OAH7GQPlcuaBlh75JX1XgQ='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https: http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>高级脑在线交易构建工具 V0.3.5</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C76rmmhOv/xtw+KL9tiEzTozaLNdyMjOoMVvUIO6sos='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https: http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <style>
 :root{--bg:#08101d;--layer:#0e1b2c;--card:#112238;--raised:#182c45;--text:#eef5fc;--muted:#9eb3ce;--border:#2b4260;--accent:#65c7b6;--accent2:#e8c078;--error:#ffa6ac;--good:#72d9b7;--shadow:rgba(0,0,0,.22);color-scheme:dark;font:15px/1.55 'Segoe UI','Microsoft YaHei',system-ui,sans-serif}html[data-theme=light]{--bg:#f2f5fb;--layer:#fff;--card:#fff;--raised:#eef4fa;--text:#172c44;--muted:#607489;--border:#d6e1ee;--accent:#087a69;--accent2:#8e5a08;--error:#a42a40;--good:#087a69;--shadow:rgba(30,50,90,.07);color-scheme:light}
 *{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 11% 1%,rgba(29,80,103,.27),transparent 45%),var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.44;cursor:not-allowed}a{color:var(--accent)}[hidden]{display:none!important}.shell{max-width:1250px;margin:auto;padding:26px 22px 60px}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 24px}.brand{display:flex;align-items:center;gap:12px}.coin{width:45px;height:45px;border-radius:15px;background:linear-gradient(130deg,#e8c079,#a97629);display:grid;place-items:center;color:#1c1a13;font-size:26px;font-weight:800;box-shadow:0 7px 28px #13191a80}.brand strong{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:12px}.header-actions{display:flex;gap:8px;flex-wrap:wrap}.pill{border-radius:99px;padding:7px 12px;border:1px solid var(--border);background:var(--card);color:var(--text)}.network-pill{display:flex;align-items:center;gap:8px}.network-pill select{width:auto;padding:4px 8px;border:0;background:transparent;font-weight:700;color:var(--text)}.trust-guide{border-color:var(--accent2);background:var(--card)}.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}.side{align-self:start;position:sticky;top:20px}.side .label{padding:7px 12px;color:var(--muted);font-size:12px;letter-spacing:1px}.side button{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;border-radius:12px;padding:12px 14px;margin:2px 0}.side button.active{background:var(--raised);color:var(--text);font-weight:700;border:1px solid var(--border)}.panel{background:var(--layer);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 10px 26px var(--shadow);margin-bottom:18px}.intro{margin:3px 0 20px}.intro h1{font-size:clamp(23px,3.2vw,30px);margin:0 0 5px}.intro p{color:var(--muted);margin:0}.tag{font-size:12px;border-radius:99px;padding:5px 10px;color:var(--accent2);border:1px solid var(--border)}h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:0 0 9px}.sub{color:var(--muted);font-size:13px;line-height:1.65;margin:5px 0 16px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:block;margin:0 0 13px;min-width:0}.field>span,.field>label{display:block;font-size:13px;margin-bottom:7px;color:var(--muted)}input:not([type=checkbox]):not([type=radio]),textarea,select{color:var(--text);background:var(--card);width:100%;border:1px solid var(--border);border-radius:10px;padding:11px 12px;outline:none;min-width:0}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:90px}.btn{border:0;background:var(--accent);color:#071f20;font-weight:750;padding:11px 18px;border-radius:10px}.btn.secondary{background:var(--raised);color:var(--text);border:1px solid var(--border)}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}.buttons{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}.metric{background:var(--card);border:1px solid var(--border);padding:16px;border-radius:13px;min-width:0}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;margin-top:5px;font-size:21px;overflow-wrap:anywhere}.mono{font-family:ui-monospace,'Consolas',monospace;overflow-wrap:anywhere}.small{font-size:12px}.muted{color:var(--muted)}.notice{padding:13px 15px;border-radius:12px;border:1px solid var(--border);background:var(--card);margin:12px 0;color:var(--muted)}.notice.error{border-color:var(--error);color:var(--error)}.notice.good{border-color:var(--good);color:var(--good)}.address-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}.address-item:last-child{border:0}.address-info{flex:1;min-width:0}.address-info .mono{font-size:13px}.address-item input[type=checkbox]{margin-top:5px;accent-color:var(--accent);width:17px;height:17px}.address-stats{font-size:12px;color:var(--muted);margin-top:3px}.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.headrow button{white-space:nowrap}summary{cursor:pointer;color:var(--muted);padding:7px 0}details{border-top:1px solid var(--border);margin-top:16px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.fact{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px;min-width:0}.fact span{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.fact strong{font-size:13px;overflow-wrap:anywhere;font-weight:600}.section-title{display:flex;align-items:center;gap:10px;margin-bottom:16px}.step{background:var(--raised);border:1px solid var(--border);color:var(--accent2);border-radius:9px;padding:5px 9px;font-size:13px;font-weight:800}.section-title h2{margin:0}.fee-grid{display:flex;gap:9px;flex-wrap:wrap}.fee-grid label{flex:1;min-width:115px;display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px}.fee-grid input{accent-color:var(--accent)}.file{padding:10px}.confirm{display:flex;gap:9px;align-items:flex-start;margin:15px 0;line-height:1.6}.confirm input{margin-top:5px;accent-color:var(--accent)}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:38px}.footer a{margin:0 9px}.hide-qr-note{font-size:13px;color:var(--muted)}.statusline{font-size:12px;color:var(--muted)}.mobile-nav{display:none}.code-box{max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-all;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:9px;font-size:12px}.page{display:none}.page.active{display:block}.top-alert{margin-bottom:15px}.api-status{color:var(--muted);font-size:12px}.source-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.ledger{border-collapse:collapse;width:100%;font-size:12px}.ledger td,.ledger th{padding:8px;border-bottom:1px solid var(--border);text-align:left;overflow-wrap:anywhere}.ledger td:first-child{min-width:65px}.wrap-any{overflow-wrap:anywhere}
@@ -73,7 +73,7 @@ body{background:radial-gradient(ellipse at 50% -20%,rgba(243,154,56,.13),transpa
 
 .panel{box-shadow:0 8px 24px #0000000a}.btn:not(.secondary):not(.ghost):not(.danger){background:#f39a38;color:#21180e}.cert-quick{background:#f5cf70!important;color:#4a3000!important}.bw-footer{margin-bottom:18px}
 
-</style></head><body><div class="shell"><header class="header"><div class="brand"><span class="coin">₿</span><div><strong>高级脑在线交易构建工具</strong><small>BrainWallet · Online Transaction Builder · V0.3.4</small></div></div><div class="header-actions"><button class="pill bw-control" id="themeBtn">☀ 明亮</button><button class="bw-control" id="bwLanguage" data-no-i18n type="button">English</button><button id="quickCertTrust" type="button" class="cert-quick" hidden>信任证书</button><label class="pill network-pill">网络 <select id="networkSelect"><option value="btc" selected>BTC 主网</option><option value="nextbtc">nextBTC 主网</option></select></label></div></header>
+</style></head><body><div class="shell"><div id="startupNotice" role="status" class="notice warning" style="margin-bottom:12px">正在初始化。如果持续显示，请检查浏览器是否阻止脚本（CSP），或重新下载原始 HTML。 / Initializing. If this remains visible, check script blocking (CSP) or download a fresh HTML copy.</div><header class="header"><div class="brand"><span class="coin">₿</span><div><strong>高级脑在线交易构建工具</strong><small>BrainWallet · Online Transaction Builder · V0.3.5</small></div></div><div class="header-actions"><button class="pill bw-control" id="themeBtn">☀ 明亮</button><button class="bw-control" id="bwLanguage" data-no-i18n type="button">English</button><button id="quickCertTrust" type="button" class="cert-quick" hidden>信任证书</button><label class="pill network-pill">网络 <select id="networkSelect"><option value="btc" selected>BTC 主网</option><option value="nextbtc">nextBTC 主网</option></select></label></div></header>
 <div class="layout"><nav class="side" aria-label="主导航"><div class="label">BTC + nextBTC · WATCH ONLY</div><button class="active" data-nav="home">◈ 观察地址</button><button data-nav="send" disabled title="先在观察地址页查询余额与 UTXO">↗ 发送 · 待查询</button><button data-nav="broadcast">⇧ 独立广播</button></nav><main>
 <div id="flash" class="notice context-toast" hidden role="status" aria-live="polite" aria-atomic="true"></div>
 <section id="page-home" class="page active"><div class="intro"><h1>观察地址</h1><p>仅使用公开地址查询 BTC 主网资产。无需密码，不导入任何私钥。</p></div>
@@ -103,7 +103,7 @@ body{background:radial-gradient(ellipse at 50% -20%,rgba(243,154,56,.13),transpa
 <div class="panel" id="coldReturnPanel" hidden><div class="section-title"><span class="step">⇩</span><h2>离线签名结果导入</h2></div><p class="sub" id="verifyHint">第 2 步：离线设备签名后，把已签名交易 HEX 导入这里核验和广播。没有原始 PSBT 时，请使用“独立广播”入口。</p><label class="field"><span>选择已签名文件（HEX / TXT / JSON）</span><input class="file" type="file" id="signedFile" accept=".hex,.txt,.json"></label><label class="field"><span>已签名原始交易 HEX</span><textarea class="mono" id="signedHex" autocomplete="off" spellcheck="false" rows="4" placeholder="在离线签名工具导出后，粘贴 Raw Transaction HEX"></textarea></label><button id="verifySigned" class="btn secondary">核验已签名交易</button><div id="verifiedCard" hidden><div class="notice good" id="verifyResult">签名核验成功</div><div class="facts" id="verifyFacts"></div><label class="confirm"><input id="verifyAgree" type="checkbox">我已在离线设备核对收款地址、找零地址、金额及手续费，确认向当前选择的主网广播。</label><button class="btn" id="verifiedBroadcast" disabled>广播已核验交易至 Bitcoin 主网</button><div id="signedBroadcastResult" class="notice" role="status" hidden></div></div></div>
 </section>
 <section id="page-broadcast" class="page"><div class="intro"><h1>独立广播已签名交易</h1><p>即使 PSBT 草稿已丢失，也可以直接导入完整的已签名 HEX。</p></div><div class="panel"><div class="notice">独立广播不会自动判断哪个输出是找零。将显示每个输出的地址和金额；手续费必须从当前 BTC 主网数据服务查询父交易后计算。与原始 PSBT 的逐项一致性在此模式下无法证明。</div><label class="field"><span>签名交易 HEX</span><textarea class="mono" id="rawHex" rows="6" placeholder="02000000..." spellcheck="false"></textarea></label><label class="field"><span>或导入 HEX / TXT / JSON 文件</span><input id="rawFile" type="file" accept=".hex,.txt,.json"></label><div class="buttons"><button class="btn" id="analyzeRaw">查询父交易并核验签名</button></div><div id="rawCard" hidden><div class="facts" id="rawFacts"></div><div id="rawOutputs" style="margin:17px 0"></div><label class="confirm"><input type="checkbox" id="rawAgree">我已逐项核对全部输出，了解此处无法凭 HEX 判定找零，确认向 Bitcoin 主网广播。</label><button class="btn" id="rawBroadcast" disabled>广播交易</button><div id="rawBroadcastResult" class="notice" role="status" hidden></div></div></div></section>
-<footer class="bw-footer"><div class="bw-footer-meta"><strong>© 2026 达哥（@btcdage） · BrainWallet Bitcoin Tools</strong><span>BrainWallet Online Transaction Builder · V0.3.4</span><div class="bw-footer-links"><a href="https://btcdage.rf.gd/" target="_blank" rel="noopener noreferrer">囤饼之道官网 · btcdage.rf.gd</a><a href="https://btcdage2011.github.io/" target="_blank" rel="noopener noreferrer">镜像网站 · btcdage2011.github.io</a><a href="https://btcdage2000.github.io/" target="_blank" rel="noopener noreferrer">高级脑工具站：btcdage2000.github.io</a><a href="https://github.com/btcdage2000/BrainWalletGenerator" target="_blank" rel="noopener noreferrer">GitHub: BrainWalletGenerator</a><a href="https://github.com/btcdage2000/BrainWalletSigner" target="_blank" rel="noopener noreferrer">GitHub: BrainWalletSigner</a></div><small>开源可审计的单文件 HTML · 无在线私钥功能 · 本工具不提供投资建议</small><a href="https://btcdage2000.github.io/Bitcoin_Offline_Transaction_Signer.html" target="_blank" rel="noopener noreferrer">比特币离线交易签名工具</a></div><div class="bw-footer-action"><button type="button" class="bw-control" id="downloadPage">下载本页面 HTML 到本地</button></div></footer></main></div><nav class="mobile-nav" aria-label="手机导航"><button data-nav="home" class="active">观察</button><button data-nav="send" disabled title="先查询余额">发送</button><button data-nav="broadcast">广播</button></nav></div>
+<footer class="bw-footer"><div class="bw-footer-meta"><strong>© 2026 达哥（@btcdage） · BrainWallet Bitcoin Tools</strong><span>BrainWallet Online Transaction Builder · V0.3.5</span><div class="bw-footer-links"><a href="https://btcdage.rf.gd/" target="_blank" rel="noopener noreferrer">囤饼之道官网 · btcdage.rf.gd</a><a href="https://btcdage2011.github.io/" target="_blank" rel="noopener noreferrer">镜像网站 · btcdage2011.github.io</a><a href="https://btcdage2000.github.io/" target="_blank" rel="noopener noreferrer">高级脑工具站：btcdage2000.github.io</a><a href="https://github.com/btcdage2000/BrainWalletGenerator" target="_blank" rel="noopener noreferrer">GitHub: BrainWalletGenerator</a><a href="https://github.com/btcdage2000/BrainWalletSigner" target="_blank" rel="noopener noreferrer">GitHub: BrainWalletSigner</a></div><small>开源可审计的单文件 HTML · 无在线私钥功能 · 本工具不提供投资建议</small><a href="https://btcdage.rf.gd/Bitcoin_Offline_Transaction_Signer.html" target="_blank" rel="noopener noreferrer">比特币离线交易签名工具</a></div><div class="bw-footer-action"><button type="button" class="bw-control" id="downloadPage">下载本页面 HTML 到本地</button></div></footer></main></div><nav class="mobile-nav" aria-label="手机导航"><button data-nav="home" class="active">观察</button><button data-nav="send" disabled title="先查询余额">发送</button><button data-nav="broadcast">广播</button></nav></div>
 <script>
 
 
@@ -165,33 +165,33 @@ modules['QRMath']=function(module,require){
 var QRMath = {
 
 	glog : function(n) {
-
+	
 		if (n < 1) {
 			throw new Error("glog(" + n + ")");
 		}
-
+		
 		return QRMath.LOG_TABLE[n];
 	},
-
+	
 	gexp : function(n) {
-
+	
 		while (n < 0) {
 			n += 255;
 		}
-
+	
 		while (n >= 256) {
 			n -= 255;
 		}
-
+	
 		return QRMath.EXP_TABLE[n];
 	},
-
+	
 	EXP_TABLE : new Array(256),
-
+	
 	LOG_TABLE : new Array(256)
 
 };
-
+	
 for (var i = 0; i < 8; i++) {
 	QRMath.EXP_TABLE[i] = 1 << i;
 }
@@ -233,42 +233,42 @@ QRPolynomial.prototype = {
 	get : function(index) {
 		return this.num[index];
 	},
-
+	
 	getLength : function() {
 		return this.num.length;
 	},
-
+	
 	multiply : function(e) {
-
+	
 		var num = new Array(this.getLength() + e.getLength() - 1);
-
+	
 		for (var i = 0; i < this.getLength(); i++) {
 			for (var j = 0; j < e.getLength(); j++) {
 				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
 			}
 		}
-
+	
 		return new QRPolynomial(num, 0);
 	},
-
+	
 	mod : function(e) {
-
+	
 		if (this.getLength() - e.getLength() < 0) {
 			return this;
 		}
-
+	
 		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
-
+	
 		var num = new Array(this.getLength() );
-
+		
 		for (var i = 0; i < this.getLength(); i++) {
 			num[i] = this.get(i);
 		}
-
+		
 		for (var x = 0; x < e.getLength(); x++) {
 			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
 		}
-
+	
 		// recursive call
 		return new QRPolynomial(num, 0).mod(e);
 	}
@@ -297,7 +297,7 @@ QRRSBlock.RS_BLOCK_TABLE = [
 	[1, 26, 16],
 	[1, 26, 13],
 	[1, 26, 9],
-
+	
 	// 2
 	[1, 44, 34],
 	[1, 44, 28],
@@ -310,43 +310,43 @@ QRRSBlock.RS_BLOCK_TABLE = [
 	[2, 35, 17],
 	[2, 35, 13],
 
-	// 4
+	// 4		
 	[1, 100, 80],
 	[2, 50, 32],
 	[2, 50, 24],
 	[4, 25, 9],
-
+	
 	// 5
 	[1, 134, 108],
 	[2, 67, 43],
 	[2, 33, 15, 2, 34, 16],
 	[2, 33, 11, 2, 34, 12],
-
+	
 	// 6
 	[2, 86, 68],
 	[4, 43, 27],
 	[4, 43, 19],
 	[4, 43, 15],
-
-	// 7
+	
+	// 7		
 	[2, 98, 78],
 	[4, 49, 31],
 	[2, 32, 14, 4, 33, 15],
 	[4, 39, 13, 1, 40, 14],
-
+	
 	// 8
 	[2, 121, 97],
 	[2, 60, 38, 2, 61, 39],
 	[4, 40, 18, 2, 41, 19],
 	[4, 40, 14, 2, 41, 15],
-
+	
 	// 9
 	[2, 146, 116],
 	[3, 58, 36, 2, 59, 37],
 	[4, 36, 16, 4, 37, 17],
 	[4, 36, 12, 4, 37, 13],
-
-	// 10
+	
+	// 10		
 	[2, 86, 68, 2, 87, 69],
 	[4, 69, 43, 1, 70, 44],
 	[6, 43, 19, 2, 44, 20],
@@ -534,17 +534,17 @@ QRRSBlock.RS_BLOCK_TABLE = [
 ];
 
 QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
-
+	
 	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
-
+	
 	if (rsBlock === undefined) {
 		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
 	}
 
 	var length = rsBlock.length / 3;
-
+	
 	var list = [];
-
+	
 	for (var i = 0; i < length; i++) {
 
 		var count = rsBlock[i * 3 + 0];
@@ -552,10 +552,10 @@ QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
 		var dataCount  = rsBlock[i * 3 + 2];
 
 		for (var j = 0; j < count; j++) {
-			list.push(new QRRSBlock(totalCount, dataCount) );
+			list.push(new QRRSBlock(totalCount, dataCount) );	
 		}
 	}
-
+	
 	return list;
 };
 
@@ -591,7 +591,7 @@ QR8bitByte.prototype = {
 	getLength : function() {
 		return this.data.length;
 	},
-
+	
 	write : function(buffer) {
 		for (var i = 0; i < this.data.length; i++) {
 			// not JIS ...
@@ -615,28 +615,28 @@ QRBitBuffer.prototype = {
 		var bufIndex = Math.floor(index / 8);
 		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
 	},
-
+	
 	put : function(num, length) {
 		for (var i = 0; i < length; i++) {
 			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
 		}
 	},
-
+	
 	getLengthInBits : function() {
 		return this.length;
 	},
-
+	
 	putBit : function(bit) {
-
+	
 		var bufIndex = Math.floor(this.length / 8);
 		if (this.buffer.length <= bufIndex) {
 			this.buffer.push(0);
 		}
-
+	
 		if (bit) {
 			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
 		}
-
+	
 		this.length++;
 	}
 };
@@ -663,7 +663,7 @@ var QRUtil = {
         [6, 24, 42],
         [6, 26, 46],
         [6, 28, 50],
-        [6, 30, 54],
+        [6, 30, 54],        
         [6, 32, 58],
         [6, 34, 62],
         [6, 26, 46, 66],
@@ -702,7 +702,7 @@ var QRUtil = {
     getBCHTypeInfo : function(data) {
         var d = data << 10;
         while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
-            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
         }
         return ( (data << 10) | d) ^ QRUtil.G15_MASK;
     },
@@ -710,7 +710,7 @@ var QRUtil = {
     getBCHTypeNumber : function(data) {
         var d = data << 12;
         while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
-            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
         }
         return (data << 12) | d;
     },
@@ -732,9 +732,9 @@ var QRUtil = {
     },
 
     getMask : function(maskPattern, i, j) {
-
+        
         switch (maskPattern) {
-
+            
         case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
         case QRMaskPattern.PATTERN001 : return i % 2 === 0;
         case QRMaskPattern.PATTERN010 : return j % 3 === 0;
@@ -807,15 +807,15 @@ var QRUtil = {
     },
 
     getLostPoint : function(qrCode) {
-
+        
         var moduleCount = qrCode.getModuleCount();
         var lostPoint = 0;
-        var row = 0;
+        var row = 0; 
         var col = 0;
 
-
+        
         // LEVEL1
-
+        
         for (row = 0; row < moduleCount; row++) {
 
             for (col = 0; col < moduleCount; col++) {
@@ -870,12 +870,12 @@ var QRUtil = {
 
         for (row = 0; row < moduleCount; row++) {
             for (col = 0; col < moduleCount - 6; col++) {
-                if (qrCode.isDark(row, col) &&
-                        !qrCode.isDark(row, col + 1) &&
-                         qrCode.isDark(row, col + 2) &&
-                         qrCode.isDark(row, col + 3) &&
-                         qrCode.isDark(row, col + 4) &&
-                        !qrCode.isDark(row, col + 5) &&
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
                          qrCode.isDark(row, col + 6) ) {
                     lostPoint += 40;
                 }
@@ -897,7 +897,7 @@ var QRUtil = {
         }
 
         // LEVEL4
-
+        
         var darkCount = 0;
 
         for (col = 0; col < moduleCount; col++) {
@@ -907,11 +907,11 @@ var QRUtil = {
                 }
             }
         }
-
+        
         var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
         lostPoint += ratio * 10;
 
-        return lostPoint;
+        return lostPoint;       
     }
 
 };
@@ -930,7 +930,7 @@ modules['index']=function(module,require){
 // Licensed under the MIT license:
 //   http://www.opensource.org/licenses/mit-license.php
 //
-// The word "QR Code" is registered trademark of
+// The word "QR Code" is registered trademark of 
 // DENSO WAVE INCORPORATED
 //   http://www.denso-wave.com/qrcode/faqpatent-e.html
 //
@@ -954,13 +954,13 @@ function QRCode(typeNumber, errorCorrectLevel) {
 }
 
 QRCode.prototype = {
-
+	
 	addData : function(data) {
 		var newData = new QR8bitByte(data);
 		this.dataList.push(newData);
 		this.dataCache = null;
 	},
-
+	
 	isDark : function(row, col) {
 		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
 			throw new Error(row + "," + col);
@@ -971,7 +971,7 @@ QRCode.prototype = {
 	getModuleCount : function() {
 		return this.moduleCount;
 	},
-
+	
 	make : function() {
 		// Calculate automatically typeNumber if provided is < 1
 		if (this.typeNumber < 1 ){
@@ -998,96 +998,96 @@ QRCode.prototype = {
 		}
 		this.makeImpl(false, this.getBestMaskPattern() );
 	},
-
+	
 	makeImpl : function(test, maskPattern) {
-
+		
 		this.moduleCount = this.typeNumber * 4 + 17;
 		this.modules = new Array(this.moduleCount);
-
+		
 		for (var row = 0; row < this.moduleCount; row++) {
-
+			
 			this.modules[row] = new Array(this.moduleCount);
-
+			
 			for (var col = 0; col < this.moduleCount; col++) {
 				this.modules[row][col] = null;//(col + row) % 3;
 			}
 		}
-
+	
 		this.setupPositionProbePattern(0, 0);
 		this.setupPositionProbePattern(this.moduleCount - 7, 0);
 		this.setupPositionProbePattern(0, this.moduleCount - 7);
 		this.setupPositionAdjustPattern();
 		this.setupTimingPattern();
 		this.setupTypeInfo(test, maskPattern);
-
+		
 		if (this.typeNumber >= 7) {
 			this.setupTypeNumber(test);
 		}
-
+	
 		if (this.dataCache === null) {
 			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
 		}
-
+	
 		this.mapData(this.dataCache, maskPattern);
 	},
 
 	setupPositionProbePattern : function(row, col)  {
-
+		
 		for (var r = -1; r <= 7; r++) {
-
+			
 			if (row + r <= -1 || this.moduleCount <= row + r) continue;
-
+			
 			for (var c = -1; c <= 7; c++) {
-
+				
 				if (col + c <= -1 || this.moduleCount <= col + c) continue;
-
-				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) ||
-                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) ||
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
                      (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
 					this.modules[row + r][col + c] = true;
 				} else {
 					this.modules[row + r][col + c] = false;
 				}
-			}
-		}
+			}		
+		}		
 	},
-
+	
 	getBestMaskPattern : function() {
-
+	
 		var minLostPoint = 0;
 		var pattern = 0;
-
+	
 		for (var i = 0; i < 8; i++) {
-
+			
 			this.makeImpl(true, i);
-
+	
 			var lostPoint = QRUtil.getLostPoint(this);
-
+	
 			if (i === 0 || minLostPoint >  lostPoint) {
 				minLostPoint = lostPoint;
 				pattern = i;
 			}
 		}
-
+	
 		return pattern;
 	},
-
+	
 	createMovieClip : function(target_mc, instance_name, depth) {
-
+	
 		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
 		var cs = 1;
-
+	
 		this.make();
 
 		for (var row = 0; row < this.modules.length; row++) {
-
+			
 			var y = row * cs;
-
+			
 			for (var col = 0; col < this.modules[row].length; col++) {
-
+	
 				var x = col * cs;
 				var dark = this.modules[row][col];
-
+			
 				if (dark) {
 					qr_mc.beginFill(0, 100);
 					qr_mc.moveTo(x, y);
@@ -1098,19 +1098,19 @@ QRCode.prototype = {
 				}
 			}
 		}
-
+		
 		return qr_mc;
 	},
 
 	setupTimingPattern : function() {
-
+		
 		for (var r = 8; r < this.moduleCount - 8; r++) {
 			if (this.modules[r][6] !== null) {
 				continue;
 			}
 			this.modules[r][6] = (r % 2 === 0);
 		}
-
+	
 		for (var c = 8; c < this.moduleCount - 8; c++) {
 			if (this.modules[6][c] !== null) {
 				continue;
@@ -1118,27 +1118,27 @@ QRCode.prototype = {
 			this.modules[6][c] = (c % 2 === 0);
 		}
 	},
-
+	
 	setupPositionAdjustPattern : function() {
-
+	
 		var pos = QRUtil.getPatternPosition(this.typeNumber);
-
+		
 		for (var i = 0; i < pos.length; i++) {
-
+		
 			for (var j = 0; j < pos.length; j++) {
-
+			
 				var row = pos[i];
 				var col = pos[j];
-
+				
 				if (this.modules[row][col] !== null) {
 					continue;
 				}
-
+				
 				for (var r = -2; r <= 2; r++) {
-
+				
 					for (var c = -2; c <= 2; c++) {
-
-						if (Math.abs(r) === 2 ||
+					
+						if (Math.abs(r) === 2 || 
                             Math.abs(c) === 2 ||
                             (r === 0 && c === 0) ) {
 							this.modules[row + r][col + c] = true;
@@ -1150,34 +1150,34 @@ QRCode.prototype = {
 			}
 		}
 	},
-
+	
 	setupTypeNumber : function(test) {
-
+	
 		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
         var mod;
-
+	
 		for (var i = 0; i < 18; i++) {
 			mod = (!test && ( (bits >> i) & 1) === 1);
 			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
 		}
-
+	
 		for (var x = 0; x < 18; x++) {
 			mod = (!test && ( (bits >> x) & 1) === 1);
 			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
 		}
 	},
-
+	
 	setupTypeInfo : function(test, maskPattern) {
-
+	
 		var data = (this.errorCorrectLevel << 3) | maskPattern;
 		var bits = QRUtil.getBCHTypeInfo(data);
         var mod;
-
-		// vertical
+	
+		// vertical		
 		for (var v = 0; v < 15; v++) {
-
+	
 			mod = (!test && ( (bits >> v) & 1) === 1);
-
+	
 			if (v < 6) {
 				this.modules[v][8] = mod;
 			} else if (v < 8) {
@@ -1186,12 +1186,12 @@ QRCode.prototype = {
 				this.modules[this.moduleCount - 15 + v][8] = mod;
 			}
 		}
-
+	
 		// horizontal
 		for (var h = 0; h < 15; h++) {
-
+	
 			mod = (!test && ( (bits >> h) & 1) === 1);
-
+			
 			if (h < 8) {
 				this.modules[8][this.moduleCount - h - 1] = mod;
 			} else if (h < 9) {
@@ -1200,53 +1200,53 @@ QRCode.prototype = {
 				this.modules[8][15 - h - 1] = mod;
 			}
 		}
-
+	
 		// fixed module
 		this.modules[this.moduleCount - 8][8] = (!test);
-
+	
 	},
-
+	
 	mapData : function(data, maskPattern) {
-
+		
 		var inc = -1;
 		var row = this.moduleCount - 1;
 		var bitIndex = 7;
 		var byteIndex = 0;
-
+		
 		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
-
+	
 			if (col === 6) col--;
-
+	
 			while (true) {
-
+	
 				for (var c = 0; c < 2; c++) {
-
+					
 					if (this.modules[row][col - c] === null) {
-
+						
 						var dark = false;
-
+	
 						if (byteIndex < data.length) {
 							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
 						}
-
+	
 						var mask = QRUtil.getMask(maskPattern, row, col - c);
-
+	
 						if (mask) {
 							dark = !dark;
 						}
-
+						
 						this.modules[row][col - c] = dark;
 						bitIndex--;
-
+	
 						if (bitIndex === -1) {
 							byteIndex++;
 							bitIndex = 7;
 						}
 					}
 				}
-
+								
 				row += inc;
-
+	
 				if (row < 0 || this.moduleCount <= row) {
 					row -= inc;
 					inc = -inc;
@@ -1254,7 +1254,7 @@ QRCode.prototype = {
 				}
 			}
 		}
-
+		
 	}
 
 };
@@ -1263,11 +1263,11 @@ QRCode.PAD0 = 0xEC;
 QRCode.PAD1 = 0x11;
 
 QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
-
+	
 	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
-
+	
 	var buffer = new QRBitBuffer();
-
+	
 	for (var i = 0; i < dataList.length; i++) {
 		var data = dataList[i];
 		buffer.put(data.mode, 4);
@@ -1282,10 +1282,10 @@ QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
 	}
 
 	if (buffer.getLengthInBits() > totalDataCount * 8) {
-		throw new Error("code length overflow. (" +
-            buffer.getLengthInBits() +
-            ">" +
-            totalDataCount * 8 +
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
             ")");
 	}
 
@@ -1301,12 +1301,12 @@ QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
 
 	// padding
 	while (true) {
-
+		
 		if (buffer.getLengthInBits() >= totalDataCount * 8) {
 			break;
 		}
 		buffer.put(QRCode.PAD0, 8);
-
+		
 		if (buffer.getLengthInBits() >= totalDataCount * 8) {
 			break;
 		}
@@ -1319,13 +1319,13 @@ QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
 QRCode.createBytes = function(buffer, rsBlocks) {
 
 	var offset = 0;
-
+	
 	var maxDcCount = 0;
 	var maxEcCount = 0;
-
+	
 	var dcdata = new Array(rsBlocks.length);
 	var ecdata = new Array(rsBlocks.length);
-
+	
 	for (var r = 0; r < rsBlocks.length; r++) {
 
 		var dcCount = rsBlocks[r].dataCount;
@@ -1333,14 +1333,14 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 
 		maxDcCount = Math.max(maxDcCount, dcCount);
 		maxEcCount = Math.max(maxEcCount, ecCount);
-
+		
 		dcdata[r] = new Array(dcCount);
-
+		
 		for (var i = 0; i < dcdata[r].length; i++) {
 			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
 		}
 		offset += dcCount;
-
+		
 		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
 		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
 
@@ -1352,7 +1352,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 		}
 
 	}
-
+	
 	var totalCodeCount = 0;
 	for (var y = 0; y < rsBlocks.length; y++) {
 		totalCodeCount += rsBlocks[y].totalCount;
@@ -1647,6 +1647,9 @@ const $=id=>document.getElementById(id),BTC_GENESIS='000000000019d6689c085ae1658
 const BTC_API_BASE='https://mempool.space/api';
 const NEXTBTC_API_BASE='https://hm.wwszxc.tax:34781';
 const DEFAULT_NETWORK='btc';
+const NETWORK_KEY='brainwallet_online_builder_network_v1';
+function restoreNetwork(){try{const value=localStorage.getItem(NETWORK_KEY);return value==='btc'||value==='nextbtc'?value:DEFAULT_NETWORK;}catch{return DEFAULT_NETWORK;}}
+function rememberNetwork(value){if(value!=='btc'&&value!=='nextbtc')return;try{localStorage.setItem(NETWORK_KEY,value);}catch{}}
 let currentNetwork=DEFAULT_NETWORK,nextStatusCache=null,nextTip=null,nextOutpointAddress=new Map(),feeLive=false;
 let certEpoch=0,certProbeInFlight=false,trustAwaitReturn=false,trustResumeQuery=null,lastCertProbeAt=0;
 const networkName=()=>currentNetwork==='btc'?'BTC 主网':'nextBTC 主网',networkLabel=()=>currentNetwork==='btc'?'Bitcoin Mainnet':'nextBTC Mainnet',coinUnit=()=>currentNetwork==='btc'?'BTC':'nextBTC';
@@ -1789,7 +1792,7 @@ function draw(){
 }
 $('addAddresses').onclick=async()=>{if(busy)return;try{const entries=$('addressInput').value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean);if(!entries.length)throw Error('请先粘贴至少一个公开地址');if(entries.length+addresses.length>MAX_ADDR)throw Error('一次最多观察 '+MAX_ADDR+' 个地址');const observedNetwork=currentNetwork,observedRevision=balanceQueryRevision;const seen=new Set(addresses.map(x=>x.address.toLowerCase())),newItems=[];for(const v of entries){if(seen.has(v.toLowerCase()))continue;const a=await pubAddress(v);newItems.push(a);seen.add(v.toLowerCase());}if(observedNetwork!==currentNetwork||observedRevision!==balanceQueryRevision)throw Error('网络或观察地址已改变，请在当前网络重新添加');if(!newItems.length)throw Error('输入的地址已经存在');addresses.push(...newItems);$('addressInput').value='';resetBalanceQuery();draw();savePublic();say('已添加 '+newItems.length+' 个公开地址。请点击查询余额。');}catch(e){say(e.message,'error');}};
 $('clearAddresses').onclick=()=>{if(busy){say('余额查询进行中，请完成后再清空观察列表。','error');return;}addresses=[];resetBalanceQuery();savePublic();draw();say('观察地址已清空');};
-async function feeFetch(){try{const r=await req('/v1/fees/recommended');const vals={economy:Number(r.economyFee),normal:Number(r.halfHourFee),fast:Number(r.fastestFee)};if(!Object.values(vals).every(x=>Number.isFinite(x)&&x>=1&&x<=1000))throw Error('费率数据无效');feeRates=vals;feeLive=true;updateFees();inline('feeSourceStatus',(r.message||'已获取当前网络手续费建议')+' · '+(r.source||'实时 API'),'good');}catch(e){feeLive=false;updateFees();inline('feeSourceStatus','实时手续费获取失败：'+e.message+'。当前预设值仅为本地参考，不代表实时推荐。','warning');}}
+async function feeFetch(){const epoch=certEpoch,network=currentNetwork;try{const r=await req('/v1/fees/recommended');if(epoch!==certEpoch||network!==currentNetwork)return;const vals={economy:Number(r.economyFee),normal:Number(r.halfHourFee),fast:Number(r.fastestFee)};if(!Object.values(vals).every(x=>Number.isFinite(x)&&x>=1&&x<=1000))throw Error('费率数据无效');feeRates=vals;feeLive=true;updateFees();inline('feeSourceStatus',(r.message||'已获取当前网络手续费建议')+' · '+(r.source||'实时 API'),'good');}catch(e){if(epoch!==certEpoch||network!==currentNetwork)return;feeLive=false;updateFees();inline('feeSourceStatus','实时手续费获取失败：'+e.message+'。当前预设值仅为本地参考，不代表实时推荐。','warning');}}
 function rate(){const c=$('feeCustom').value.trim();if(c){const n=Number(c);if(!/^\d+(\.\d{1,2})?$/.test(c)||!Number.isFinite(n)||n<1||n>1000)throw Error('自定义费率必须为 1–1000 sat/vB');return n;}const v=document.querySelector('input[name=tier]:checked')?.value||'normal';return feeRates[v]||3;}
 function updateFees(){for(const [k,id] of [['economy','feeLow'],['normal','feeMid'],['fast','feeHigh']])$(id).textContent=String(feeRates[k]);const active=document.querySelector('input[name=tier]:checked')?.value||'normal';for(const b of document.querySelectorAll('[data-fee-tier]'))b.classList.toggle('active',b.dataset.feeTier===active&&!$('feeCustom').value.trim());try{$('feeEffective').value=rate()+' sat/vB';$('feeRateDisplay').textContent='当前费率：'+$('feeEffective').value;}catch{$('feeEffective').value='请检查费率';$('feeRateDisplay').textContent='自定义费率格式不正确';}}
 $('feeCustom').addEventListener('input',()=>{invalidate();updateFees();});
@@ -1906,7 +1909,7 @@ $('downloadPage').onclick=()=>{try{
  for(const p of clone.querySelectorAll('.page'))p.classList.toggle('active',p.id==='page-home');
  for(const b of clone.querySelectorAll('[data-nav]')){b.classList.toggle('active',b.dataset.nav==='home');if(b.dataset.nav==='send'){b.disabled=true;b.title='请先在观察地址页查询余额与 UTXO';}}
  const next=clone.querySelector('#nextSend');if(next)next.disabled=true;
- clone.querySelector('#themeBtn').textContent='☀ 明亮';const net=clone.querySelector('#networkSelect');if(net)net.value='btc';const cert=clone.querySelector('#quickCertTrust');if(cert)cert.setAttribute('hidden','');const lang=clone.querySelector('.lang-switch');if(lang)lang.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.lang==='zh-CN'));
+ const startup=clone.querySelector('#startupNotice');if(startup)startup.removeAttribute('hidden');clone.querySelector('#themeBtn').textContent='☀ 明亮';const net=clone.querySelector('#networkSelect');if(net)net.value='btc';const cert=clone.querySelector('#quickCertTrust');if(cert)cert.setAttribute('hidden','');const lang=clone.querySelector('.lang-switch');if(lang)lang.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.lang==='zh-CN'));
  const filename='BrainWallet_Online_Transaction_Builder.html';
  dl(filename,'<!doctype html>\n'+clone.outerHTML,'text/html;charset=utf-8');
  say('已生成不包含当前观察地址和签名交易数据的干净 HTML 副本。');
@@ -1968,7 +1971,7 @@ $('networkSelect').addEventListener('change',async()=>{
   // 离开时保存原网络独立列表（含来源勾选状态），不再共享同一个 localStorage 键。
   savePublic();
   resetBalanceQuery();
-  addresses=[];currentNetwork=target;
+  addresses=[];currentNetwork=target;rememberNetwork(currentNetwork);
   nextStatusCache=null;nextTip=null;nextOutpointAddress.clear();nextFundingCache.clear();
   // 切换网络不得沿用旧交易意图/已签名内容；但两边的公开观察地址各自保留。
   for(const id of ['addressInput','recipient','amount','customChangeAddress','signedHex','rawHex'])$(id).value='';
@@ -1987,15 +1990,16 @@ $('networkSelect').addEventListener('change',async()=>{
 async function boot(){
  busy=true;$('networkSelect').disabled=true;
  try{
-  currentNetwork=DEFAULT_NETWORK;applyNetworkUI();
+  currentNetwork=restoreNetwork();applyNetworkUI();
   addresses=await loadPublic(currentNetwork);
   try{const cc=JSON.parse(localStorage.getItem(CONTACT_KEY)||'[]');if(Array.isArray(cc))savedContacts=cc.slice(0,40).filter(x=>x&&typeof x.address==='string'&&typeof x.label==='string');}catch{}
-  drawContacts();const theme=localStorage.getItem('brainwallet_btc_theme');if(theme==='light')$('themeBtn').click();
+  drawContacts();try{const theme=localStorage.getItem('brainwallet_btc_theme');if(theme==='light')$('themeBtn').click();}catch{}
  }catch(e){say('加载观察地址失败：'+e.message,'error');}
  finally{busy=false;$('networkSelect').disabled=false;}
- drawContacts();draw();updateFees();feeFetch();
+ drawContacts();draw();updateFees();feeFetch();if(currentNetwork==='nextbtc')probeNextCertificate();
+ $('startupNotice').hidden=true;
 }
-boot();
+boot().catch(e=>{const n=$('startupNotice');n.hidden=false;n.textContent='初始化失败 / Initialization failed. 请重新下载原始 HTML 并刷新。 / Download a fresh copy and reload.';console.error('BrainWallet initialization failed',e);});
 })();
 
 
@@ -2005,7 +2009,7 @@ boot();
 // public addresses, PSBT Base64 and raw HEX are never translated.
 // ==========================================================
 (()=>{'use strict';
-const DICT={"© 2026 达哥（@btcdage） · BrainWallet Bitcoin Tools":"© 2026 Da Ge (@btcdage) · BrainWallet Bitcoin Tools","囤饼之道官网 · btcdage.rf.gd":"Official website · btcdage.rf.gd","镜像网站 · btcdage2011.github.io":"Mirror website · btcdage2011.github.io","高级脑工具站：btcdage2000.github.io":"BrainWallet tools: btcdage2000.github.io","开源可审计的单文件 HTML · 无在线私钥功能 · 本工具不提供投资建议":"Auditable single-file HTML · No online private keys · No investment advice","☀ 明亮":"☀ Light","☾ 暗色":"☾ Dark","下载本页面 HTML 到本地":"Download this HTML page","信任证书":"Trust certificate","↗ 发送":"↗ Send","导入私钥":"Import private key","0 个 UTXO":"0 UTXOs","发送":"Send","转账":"Transfer","收款地址":"Recipient address","找零地址":"Change address","找零金额":"Change amount","无找零":"No change","自定义找零地址":"Custom change address","预览发送交易":"Preview transaction","交易确认":"Transaction review","查看交易详情（高级）":"View transaction details (advanced)","收款":"Receive","地址类型":"Address type","原生 SegWit":"Native SegWit","转账金额":"Transfer amount","矿工手续费":"Miner fee","交易 ID":"Transaction ID","↻ 查询":"↻ Query","设置":"Settings","资产":"Assets","地址":"Addresses","交易":"Activity","观察地址":"Watch addresses","WIF 私钥":"WIF private key","取消":"Cancel","确认":"Confirm","无效 Base58 地址":"Invalid Base58 address","不是受支持的主网地址":"Not a supported mainnet address","手续费率仅允许 1-1000 sat/vB":"Fee rate must be between 1 and 1000 sat/vB","没有可用的已确认 UTXO":"No confirmed UTXOs available","地址长度错误":"Invalid address length","Base58 地址长度错误":"Invalid Base58 address length","Base58 校验和错误":"Base58 checksum error","大小写混合的 Bech32 地址":"Mixed-case Bech32 address","无效 Bech32 字符":"Invalid Bech32 character","Bech32 长度错误":"Invalid Bech32 length","Bech32 校验和错误（只支持 SegWit v0）":"Bech32 checksum error (only SegWit v0 is supported)","不支持 Taproot 或其他见证版本":"Taproot and other witness versions are not supported","见证程序长度错误":"Invalid witness program length","输出金额":"Output amount","找零":"Change","查询失败：":"Query failed: ","已确认":"Confirmed","矿工费":"Network fee"," 个可用 UTXO":" available UTXOs","待查询":"Pending query","无效：":"Invalid:","下一步":"Next","个 UTXO":" UTXOs","个可用 UTXO":" available UTXOs","关闭":"Close","刷新":"Refresh","归集":"Consolidate","查询":"Search","校验和错误":"Checksum error","校验和错误（只支持 SegWit v0）":"Invalid checksum (SegWit v0 only)","私钥":"Private key","继续":"Continue","请重新查询":"Please query again","长度错误":"Invalid length","收款地址无效":"Invalid receiving address","金额无效":"Invalid amount","余额不足":"Insufficient balance","已复制":"Copied","常用收款地址（本机）":"Saved recipients (local)","＋ 保存":"＋ Save","保存到本机":"Save locally","矿工手续费率":"Miner fee rate","低 · 经济":"Low · Economy","中 · 推荐":"Medium · Recommended","高 · 优先":"High · Priority","自定义手续费":"Custom fee","自定义费率（sat/vB）":"Custom fee rate (sat/vB)","已选择":"Selected ","费率":" rate","添加交易备注（可选）":"Add transaction note (optional)","默认仅保存在本机":"Saved locally by default","交易备注":"Transaction note","备注":"Memo","网络":"Network","nextBTC 主网":"nextBTC Mainnet","目标网络":"Target network","不是受支持的主网 Bech32 地址":"Not a supported mainnet Bech32 address","待签名交易":"Unsigned transaction","下载待签名 PSBT 文件":"Download unsigned PSBT","下载交易 JSON":"Download transaction JSON","复制 PSBT Base64":"Copy PSBT Base64","显示二维码":"Show QR code","当前简化版不支持 P2WSH 复杂脚本地址；请使用标准 Legacy、Nested SegWit 或 Native SegWit 地址。":"This simplified release does not support P2WSH scripts. Use a standard Legacy, Nested SegWit or Native SegWit address.","当前观察地址不是受支持的 Legacy、Nested SegWit 或 Native SegWit 地址":"The watch-only address is not a supported Legacy, Nested SegWit, or Native SegWit address","找零地址脚本类型不受支持":"Unsupported change address script type","预计矿工费超过离线签名器安全上限 500000 sat":"The estimated fee exceeds the offline signer safety limit of 500,000 sat.","实际矿工费超过离线签名器安全上限 500000 sat":"The actual fee exceeds the offline signer safety limit of 500,000 sat.","全部余额":"Max balance","广播":"Broadcast","广播交易":"Broadcast transaction","独立广播 HEX":"Broadcast signed HEX","广播已签名交易":"Broadcast signed transaction","已签名原始交易 HEX":"Signed raw transaction HEX","清空":"Clear","输出":"Output","全部输出合计":"Total outputs","签名核验":"Signature verification","交易大小":"Transaction size","收起二维码":"Hide QR code","PSBT Base64 共 ":"PSBT Base64 contains ","高级脑在线交易构建工具":"BrainWallet Online Transaction Builder","高级脑在线交易构建工具 V0.3.4":"BrainWallet Online Transaction Builder V0.3.4","© 2026 达哥（@btcdage） · BrainWallet Online Transaction Builder V0.3.4":"© 2026 Dage (@btcdage) · BrainWallet Online Transaction Builder V0.3.4","中文":"中文","☀ 明亮":"☼ Light","☾ 暗色":"☾ Dark","主导航":"Main navigation","手机导航":"Mobile navigation","BTC 主网":"BTC Mainnet","◈ 观察地址":"◈ Watch addresses","观察":"Watch","↗ 发送 · 待查询":"↗ Send · Query required","发送交易":"Send transaction","⇧ 独立广播 HEX":"⇧ Standalone HEX broadcast","⇧ 独立广播":"⇧ Standalone broadcast","独立广播已签名交易":"Broadcast signed transaction independently","独立广播":"Standalone broadcast","囤饼之道":"The HODL Philosophy","添加观察地址":"Add watch addresses","添加地址":"Add addresses","↻ 查询余额与 UTXO":"↻ Query balance & UTXOs","清空观察列表":"Clear watchlist","当前网络公开地址（1… / 3… / bc1q…），一行一个":"Current network public addresses (1… / 3… / bc1q…), one per line","粘贴一个或多个公开地址，每行一个；不接受 WIF 私钥":"Paste one or more public addresses, one per line; WIF private keys are not accepted","地址只保存在当前浏览器的本地存储中；发送到你选用的公开区块数据服务查询。支持 BTC 与 nextBTC 主网；地址仅用于当前选择网络的查询。":"Addresses are stored only in this browser and submitted to your selected public blockchain API for lookup. BTC and nextBTC are supported; addresses are queried only on the selected network.","仅使用公开地址查询 BTC 主网资产。无需密码，不导入任何私钥。":"Use public addresses only to look up BTC mainnet balances. No passwords or private keys.","仅使用公开地址查询":"Look up assets using public addresses on ","资产。无需密码，不导入任何私钥。":". No password or private key is required.","已观察地址":"Watched addresses","可用已确认余额":"Available confirmed balance","可用 UTXO":"Available UTXOs","资金来源 · 多选":"Funding sources · Multiple selection","可以选择一个或多个地址作为付款来源。仅选中项参与 PSBT 构建。P2SH（3…）将按 Nested SegWit 单签候选处理。":"Choose one or more sending addresses. Only selected sources are included in the PSBT. P2SH (3…) addresses are treated as candidate single-key Nested SegWit sources.","尚未添加地址。":"No addresses have been added.","尚未添加观察地址。":"No watch addresses have been added.","尚未添加观察地址，请先回到首页添加。":"No watch addresses yet. Add them on the Watch Addresses page first.","下一步：检查余额与 UTXO →":"Next: Check balance & UTXOs →","下一步需要先完成一次 BTC 主网余额与 UTXO 查询。":"You must complete a BTC mainnet balance and UTXO query before continuing.","下一步需要先完成一次":"The next step requires a completed","余额与 UTXO 查询。":"balance and UTXO query.","先在观察地址页查询余额与 UTXO":"Query balance and UTXOs on the Watch Addresses page first","先查询余额":"Query balance first","转账设置":"Transaction settings","当前主网 · 只观察，不接触私钥":"Current mainnet · Watch-only, no private keys","与 nextBTC Wallet 一致的转款步骤。当前为观察地址交易：在线构建 PSBT，离线设备签名。":"Same transaction workflow as nextBTC Wallet. Build PSBT online from watch-only addresses and sign on an offline device.","付款来源 · 选择发送地址（可多选）":"Funding sources · Select sending addresses (multiple allowed)","支持导入的多个观察地址，勾选项才会参与交易":"Multiple watched addresses supported; only checked addresses are used.","请先在“观察地址”页面添加地址并查询 UTXO。":"Add watch addresses and query UTXOs on the Watch Addresses page first.","常用收款地址":"Saved recipients","保存失败：":"Save failed: ","输入收款地址备注，例如：朋友、交易所":"Enter a recipient label, e.g. Friend, Exchange","常用地址只保存在本地浏览器；请独立核对，不依赖地址标签识别收款方。":"Saved recipients remain in this browser. Verify recipients independently; never rely solely on labels.","发送金额（":"Amount to send (","发送金额":"Amount sent","已选择全部可用余额，手续费将自动扣除。":"All available funds selected; the fee will be deducted automatically.","尚未获取实时手续费建议。":"Live fee recommendations not yet available.","当前费率：":"Current fee rate: ","当前费率：3 sat/vB":"Current rate: 3 sat/vB","输入 1–1000，最多两位小数":"Enter 1–1000, up to two decimal places","手续费越低，确认时间可能越长。":"Lower fees may mean longer confirmation times.","请选择找零地址":"Select a change address","自定义找零地址…":"Custom change address…","输入当前网络地址（1… / 3… / bc1q…）":"Enter current network address (1… / 3… / bc1q…)","务必确认掌握该地址的私钥；错误的找零地址可能造成永久损失。":"Ensure you control the private key for this address. An incorrect change address could cause permanent loss.","我已确认自定义找零地址由我控制，并已在离线环境核对。":"I confirm I control this change address and verified it offline.","默认仅保存在本机，不上链":"Stored locally by default; not written on-chain","仅用于本机识别本次交易，不写入区块链":"Local reference only; not written to the blockchain","本测试版仅支持本地备注，不提供 OP_RETURN 上链功能。":"This test version supports local notes only; OP_RETURN on-chain notes are unavailable.","等待准备":"Ready to begin","交易确认 · 核对并导出 PSBT":"Transaction review · Verify and export PSBT","请核对付款来源、收款地址、发送金额、找零地址、找零金额和矿工手续费。随后移交离线签名工具。":"Review funding sources, recipient, amount, change address, change amount, and miner fee before transferring to the offline signer.","二维码仅用于简短 PSBT；过长时请使用文件传输。":"QR code is for short PSBTs; use file transfer for longer ones.","这是观察地址构建的未签名交易。用「比特币离线交易签名工具」核对并签名。在线页面永不接触私钥。":"This is an unsigned watch-only transaction. Review and sign it using the Bitcoin Offline Transaction Signer. The online page never handles private keys.","比特币离线交易签名工具":"Bitcoin Offline Transaction Signer","离线签名结果导入":"Import offline signature","第 2 步：离线设备签名后，把已签名交易 HEX 导入这里核验和广播。没有原始 PSBT 时，请使用“独立广播”入口。":"Step 2: Sign offline, then import the signed transaction HEX here for verification and broadcasting. Without the original PSBT, use Standalone Broadcast.","签名交易 HEX":"Signed transaction HEX","在离线签名工具导出后，粘贴 Raw Transaction HEX":"Paste Raw Transaction HEX exported by the offline signer","选择已签名文件（HEX / TXT / JSON）":"Select signed file (HEX / TXT / JSON)","或导入 HEX / TXT / JSON 文件":"Or import a HEX / TXT / JSON file","核验已签名交易":"Verify signed transaction","签名核验成功":"Signature verified","我已在离线设备核对收款地址、找零地址、金额及手续费，确认向当前选择的主网广播。":"I verified the recipient, change address, amount, and fee offline, and authorize broadcast to the selected mainnet.","即使 PSBT 草稿已丢失，也可以直接导入完整的已签名 HEX。":"Even if the PSBT draft is lost, you can import complete signed HEX directly.","独立广播不会自动判断哪个输出是找零。将显示每个输出的地址和金额；手续费必须从当前 BTC 主网数据服务查询父交易后计算。与原始 PSBT 的逐项一致性在此模式下无法证明。":"Standalone broadcast cannot identify change outputs automatically. All outputs are displayed, and the fee is derived from parent transactions on the current BTC mainnet. Matching the original PSBT cannot be proved in this mode.","查询父交易并核验签名":"Fetch parent transactions and verify signatures","我已逐项核对全部输出，了解此处无法凭 HEX 判定找零，确认向 Bitcoin 主网广播。":"I reviewed all outputs, understand HEX alone cannot identify change, and authorize broadcast to Bitcoin mainnet.","下载本页面 HTML 到本地":"Download this HTML for local use","开源可审计的单文件 HTML · 无在线私钥功能 · 本工具不提供投资建议":"Auditable open-source single-file HTML · No online private keys · This tool does not provide investment advice","已选择 0 个地址":"0 addresses selected","已选择 0 / 0":"Selected 0 / 0","已选择 ":"Selected "," 个地址":" addresses"," 个来源地址 · 可用 ":" source addresses · Available ","余额待查询":"Balance not queried","刷新余额后显示 UTXO":"Refresh balance to see UTXOs","移除":"Remove","已完成余额查询，可进入发送页面":"Balance queried; Send is available","已导入 ":"Imported "," 个地址，请点击“查询余额与 UTXO”后再进入发送页面。":" addresses. Query Balance & UTXOs before opening Send.","余额与 UTXO 已查询（区块 ":"Balance and UTXOs queried (block ","），可以继续下一步；构建交易前还会重新核验 UTXO。":"). You may proceed; UTXOs will be reverified before building.","请先导入公开地址，并完成当前网络余额与 UTXO 查询。":"Import public addresses and query balance and UTXOs for this network first.","已添加 ":"Added "," 个公开地址。请点击查询余额。":" public addresses. Query balance to continue.","一次最多观察 ":"Maximum watched addresses: ","统一最多观察 10 个地址":"Maximum 10 watched addresses across either network","观察地址已清空":"Watchlist cleared","输入的地址已经存在":"These addresses are already in the watchlist","请先粘贴至少一个公开地址":"Paste at least one public address","请先添加至少一个观察地址，再查询余额与 UTXO。":"Add at least one watch address before querying UTXOs.","数据服务响应超时":"API request timed out","请先在“观察地址”页面完成一次余额与 UTXO 查询，再进入发送页面。":"Complete a balance and UTXO query on Watch Addresses before entering Send.","观察地址或数据服务在查询期间发生变化，请重新查询":"Watch addresses or API changed during the query; please retry.","余额查询进行中，请完成后再清空观察列表。":"Balance query in progress. Clear the list after it finishes.","网络或观察地址已改变，请重新输入":"Network or watch addresses changed; re-enter them.","网络或观察地址已改变，请在当前网络重新添加":"Network or watch addresses changed; re-add on the current network.","已更新至区块 ":"Updated to block "," · 已确认、未花费 UTXO · ":" · Confirmed, unspent UTXOs · "," 笔":" items"," UTXO 查询完成。区块高度 ":" UTXO query completed. Block height ","请检查证书信任、CORS 和 Index Server 状态。":"Check certificate trust, CORS, and Index Server status.","已恢复 ":"Restored "," 的 ":": "," 个观察地址，请重新查询余额与 UTXO。":" watched addresses; query balance and UTXOs again.","，恢复 ":"; restored "," 个本网络观察地址。请点击下一步重新查询余额。":" watch addresses for this network. Click Next to query balance again.","已切换至":"Switched to ","当前有交易操作正在执行，完成后再切换网络。":"A transaction operation is running. Switch networks after it finishes.","切换后读取观察地址失败：":"Failed to restore watch addresses after switching: ","加载观察地址失败：":"Failed to load watch addresses: ","正在核验交易…":"Verifying transaction…","构建失败：":"Build failed: ","核验失败：":"Verification failed: ","独立广播核验失败：":"Standalone broadcast verification failed: ","PSBT 构建完成，已核验父交易、余额和输入花费状态。":"PSBT built. Parent transactions, balances, and input spend status verified.","PSBT 构建成功 · 请离线签名":"PSBT built · Sign offline","核验父交易 ":"Verifying parent transaction ","实际付款地址 ":"Actual sending address ","输入数量":"Input count","区块高度":"Block height","主网交易 ID":"Mainnet transaction ID","实际费率":"Actual fee rate","已核验签名":"Verified signatures","实际交易大小":"Actual transaction size","已准备本会话 PSBT，现可导入离线签名的交易 HEX 进行逐项核验。":"The PSBT for this session is ready. You may now import signed HEX for complete verification."," 字符。":" characters.","超过单张二维码可靠传输限制（640），无法显示二维码。请使用 .psbt / .json 文件传输。":"Exceeds reliable single-QR capacity (640). Use a .psbt / .json file.","可显示二维码，也可使用文件传输。":"QR code is available; file transfer also works.","已核验 ":"Verified "," 个签名与链上父交易。请检查所有输出后确认。":" signatures and parent transactions. Review all outputs before confirming.","签名及交易输出与本会话原始 PSBT 完全一致。请人工核对后广播。":"Signatures and transaction outputs match the original PSBT. Review before broadcasting.","全部输出（无法自动判定找零）":"All outputs (change cannot be identified automatically)","序号":"#","输出地址 / 脚本":"Output address / script","金额 (":"Amount (","总输入":"Total inputs","输入签名":"Input signatures"," 个 · ECDSA 已验证":" · ECDSA verified","此交易已经确认":"This transaction is already confirmed","此交易已在":"This transaction is already in the","内存池中":" mempool","广播已核验交易至":"Broadcast verified transaction to ","广播交易至":"Broadcast transaction to ","我已逐项核对全部输出，了解此处无法凭 HEX 判定找零，确认向":"I reviewed all outputs, understand HEX cannot identify change, and authorize broadcast to ","广播。":".","已提交 ":"Submitted "," 交易：":" transaction: ","。请查询确认状态。":". Check confirmation status.","广播状态未确认：":"Broadcast status unconfirmed: ","。如已发出请求，请先按 TXID 查询，不要直接重试。":". If already submitted, check the TXID before retrying.","无法自动复制，请展开原始数据后手动复制":"Unable to copy automatically. Expand the raw data and copy it manually.","已复制完整数据":"Complete data copied","签名文件已导入，请先执行核验。":"Signed file imported; verify it before broadcasting.","常用收款地址已保存到本机。":"Recipient saved locally.","请填写地址标签":"Enter an address label","自定义费率格式不正确":"Invalid custom fee rate","实时手续费获取失败：":"Live fee lookup failed: ","。当前预设值仅为本地参考，不代表实时推荐。":". The current presets are local estimates, not live recommendations.","已获取当前网络手续费建议":"Current network fee recommendations received","实时 API":"Live API","证书检查地址无效":"Invalid certificate-check URL","nextBTC 已重新连接，正在自动更新余额与 UTXO。":"nextBTC reconnected. Automatically refreshing balance and UTXOs.","请允许浏览器打开证书检查页面，再手动信任服务器证书。":"Allow the certificate-check page to open, then manually trust the server certificate.","无法打开证书检查页面：":"Cannot open certificate-check page: ","已生成不包含当前观察地址和签名交易数据的干净 HTML 副本。":"Downloaded a clean HTML copy without watch addresses or signed transaction data.","自下载失败：":"Self-download failed: ","请输入 Sats 整数":"Enter an integer number of sats","计算全部余额失败：":"Max balance calculation failed: ","请先填写收款地址，再点击“全部余额”以计算扣除手续费后的实际金额。":"Enter a recipient address before clicking Max balance to calculate the amount after fees.","金额超出有效范围":"Amount is out of range","仅接受当前主网公开地址（1、3、bc1q），不支持 bc1p 输入":"Only supported mainnet public addresses (1, 3, bc1q) are accepted; bc1p is not supported.","检测到疑似 WIF 私钥：在线工具严禁导入私钥":"Possible WIF private key detected. Never import private keys into the online tool.","Index Server 链身份不符":"Index Server chain identity mismatch","nextBTC 索引未同步或状态异常":"nextBTC index is not synced or healthy","nextBTC 内存池快照不可用或已过期":"nextBTC mempool snapshot unavailable or stale","Index Server 缺少 ":"Index Server lacks "," 能力；请检查 V1.0.38、funding_enabled = true 及服务配置":" capability. Check V1.0.38, funding_enabled=true, and server configuration.","Index Server 请求受限（HTTP 429），请至少等待 ":"Index Server rate limited (HTTP 429). Wait at least "," 秒后重试；工具不会连续占用服务配额。":" seconds before retrying. This tool will not exhaust the server quota."," · 只观察，不接触私钥":" · Watch-only; private keys never handled","即使 PSBT 草稿已丢失，也可以直接导入完整的已签名 HEX；当前目标网络：":"You can import signed transaction HEX even if the PSBT draft is lost. Target network: ","独立广播不会自动判断哪个输出是找零。将显示每个输出的地址和金额；手续费通过当前网络父交易数据计算。没有原始 PSBT 时，无法证明与原始交易意图一致。":"Standalone broadcast cannot identify change automatically. All output addresses and amounts are shown. The fee is calculated from verified parent transactions on the selected network. Without the original PSBT, the original transaction intent cannot be confirmed."};
+const DICT={"© 2026 达哥（@btcdage） · BrainWallet Bitcoin Tools":"© 2026 Da Ge (@btcdage) · BrainWallet Bitcoin Tools","囤饼之道官网 · btcdage.rf.gd":"Official website · btcdage.rf.gd","镜像网站 · btcdage2011.github.io":"Mirror website · btcdage2011.github.io","高级脑工具站：btcdage2000.github.io":"BrainWallet tools: btcdage2000.github.io","开源可审计的单文件 HTML · 无在线私钥功能 · 本工具不提供投资建议":"Auditable single-file HTML · No online private keys · No investment advice","☀ 明亮":"☀ Light","☾ 暗色":"☾ Dark","下载本页面 HTML 到本地":"Download this HTML page","信任证书":"Trust certificate","↗ 发送":"↗ Send","导入私钥":"Import private key","0 个 UTXO":"0 UTXOs","发送":"Send","转账":"Transfer","收款地址":"Recipient address","找零地址":"Change address","找零金额":"Change amount","无找零":"No change","自定义找零地址":"Custom change address","预览发送交易":"Preview transaction","交易确认":"Transaction review","查看交易详情（高级）":"View transaction details (advanced)","收款":"Receive","地址类型":"Address type","原生 SegWit":"Native SegWit","转账金额":"Transfer amount","矿工手续费":"Miner fee","交易 ID":"Transaction ID","↻ 查询":"↻ Query","设置":"Settings","资产":"Assets","地址":"Addresses","交易":"Activity","观察地址":"Watch addresses","WIF 私钥":"WIF private key","取消":"Cancel","确认":"Confirm","无效 Base58 地址":"Invalid Base58 address","不是受支持的主网地址":"Not a supported mainnet address","手续费率仅允许 1-1000 sat/vB":"Fee rate must be between 1 and 1000 sat/vB","没有可用的已确认 UTXO":"No confirmed UTXOs available","地址长度错误":"Invalid address length","Base58 地址长度错误":"Invalid Base58 address length","Base58 校验和错误":"Base58 checksum error","大小写混合的 Bech32 地址":"Mixed-case Bech32 address","无效 Bech32 字符":"Invalid Bech32 character","Bech32 长度错误":"Invalid Bech32 length","Bech32 校验和错误（只支持 SegWit v0）":"Bech32 checksum error (only SegWit v0 is supported)","不支持 Taproot 或其他见证版本":"Taproot and other witness versions are not supported","见证程序长度错误":"Invalid witness program length","输出金额":"Output amount","找零":"Change","查询失败：":"Query failed: ","已确认":"Confirmed","矿工费":"Network fee"," 个可用 UTXO":" available UTXOs","待查询":"Pending query","无效：":"Invalid:","下一步":"Next","个 UTXO":" UTXOs","个可用 UTXO":" available UTXOs","关闭":"Close","刷新":"Refresh","归集":"Consolidate","查询":"Search","校验和错误":"Checksum error","校验和错误（只支持 SegWit v0）":"Invalid checksum (SegWit v0 only)","私钥":"Private key","继续":"Continue","请重新查询":"Please query again","长度错误":"Invalid length","收款地址无效":"Invalid receiving address","金额无效":"Invalid amount","余额不足":"Insufficient balance","已复制":"Copied","常用收款地址（本机）":"Saved recipients (local)","＋ 保存":"＋ Save","保存到本机":"Save locally","矿工手续费率":"Miner fee rate","低 · 经济":"Low · Economy","中 · 推荐":"Medium · Recommended","高 · 优先":"High · Priority","自定义手续费":"Custom fee","自定义费率（sat/vB）":"Custom fee rate (sat/vB)","已选择":"Selected ","费率":" rate","添加交易备注（可选）":"Add transaction note (optional)","默认仅保存在本机":"Saved locally by default","交易备注":"Transaction note","备注":"Memo","网络":"Network","nextBTC 主网":"nextBTC Mainnet","目标网络":"Target network","不是受支持的主网 Bech32 地址":"Not a supported mainnet Bech32 address","待签名交易":"Unsigned transaction","下载待签名 PSBT 文件":"Download unsigned PSBT","下载交易 JSON":"Download transaction JSON","复制 PSBT Base64":"Copy PSBT Base64","显示二维码":"Show QR code","当前简化版不支持 P2WSH 复杂脚本地址；请使用标准 Legacy、Nested SegWit 或 Native SegWit 地址。":"This simplified release does not support P2WSH scripts. Use a standard Legacy, Nested SegWit or Native SegWit address.","当前观察地址不是受支持的 Legacy、Nested SegWit 或 Native SegWit 地址":"The watch-only address is not a supported Legacy, Nested SegWit, or Native SegWit address","找零地址脚本类型不受支持":"Unsupported change address script type","预计矿工费超过离线签名器安全上限 500000 sat":"The estimated fee exceeds the offline signer safety limit of 500,000 sat.","实际矿工费超过离线签名器安全上限 500000 sat":"The actual fee exceeds the offline signer safety limit of 500,000 sat.","全部余额":"Max balance","广播":"Broadcast","广播交易":"Broadcast transaction","独立广播 HEX":"Broadcast signed HEX","广播已签名交易":"Broadcast signed transaction","已签名原始交易 HEX":"Signed raw transaction HEX","清空":"Clear","输出":"Output","全部输出合计":"Total outputs","签名核验":"Signature verification","交易大小":"Transaction size","收起二维码":"Hide QR code","PSBT Base64 共 ":"PSBT Base64 contains ","高级脑在线交易构建工具":"BrainWallet Online Transaction Builder","高级脑在线交易构建工具 V0.3.5":"BrainWallet Online Transaction Builder V0.3.5","© 2026 达哥（@btcdage） · BrainWallet Online Transaction Builder V0.3.5":"© 2026 Dage (@btcdage) · BrainWallet Online Transaction Builder V0.3.5","中文":"中文","☀ 明亮":"☼ Light","☾ 暗色":"☾ Dark","主导航":"Main navigation","手机导航":"Mobile navigation","BTC 主网":"BTC Mainnet","◈ 观察地址":"◈ Watch addresses","观察":"Watch","↗ 发送 · 待查询":"↗ Send · Query required","发送交易":"Send transaction","⇧ 独立广播 HEX":"⇧ Standalone HEX broadcast","⇧ 独立广播":"⇧ Standalone broadcast","独立广播已签名交易":"Broadcast signed transaction independently","独立广播":"Standalone broadcast","囤饼之道":"The HODL Philosophy","添加观察地址":"Add watch addresses","添加地址":"Add addresses","↻ 查询余额与 UTXO":"↻ Query balance & UTXOs","清空观察列表":"Clear watchlist","当前网络公开地址（1… / 3… / bc1q…），一行一个":"Current network public addresses (1… / 3… / bc1q…), one per line","粘贴一个或多个公开地址，每行一个；不接受 WIF 私钥":"Paste one or more public addresses, one per line; WIF private keys are not accepted","地址只保存在当前浏览器的本地存储中；发送到你选用的公开区块数据服务查询。支持 BTC 与 nextBTC 主网；地址仅用于当前选择网络的查询。":"Addresses are stored only in this browser and submitted to your selected public blockchain API for lookup. BTC and nextBTC are supported; addresses are queried only on the selected network.","仅使用公开地址查询 BTC 主网资产。无需密码，不导入任何私钥。":"Use public addresses only to look up BTC mainnet balances. No passwords or private keys.","仅使用公开地址查询":"Look up assets using public addresses on ","资产。无需密码，不导入任何私钥。":". No password or private key is required.","已观察地址":"Watched addresses","可用已确认余额":"Available confirmed balance","可用 UTXO":"Available UTXOs","资金来源 · 多选":"Funding sources · Multiple selection","可以选择一个或多个地址作为付款来源。仅选中项参与 PSBT 构建。P2SH（3…）将按 Nested SegWit 单签候选处理。":"Choose one or more sending addresses. Only selected sources are included in the PSBT. P2SH (3…) addresses are treated as candidate single-key Nested SegWit sources.","尚未添加地址。":"No addresses have been added.","尚未添加观察地址。":"No watch addresses have been added.","尚未添加观察地址，请先回到首页添加。":"No watch addresses yet. Add them on the Watch Addresses page first.","下一步：检查余额与 UTXO →":"Next: Check balance & UTXOs →","下一步需要先完成一次 BTC 主网余额与 UTXO 查询。":"You must complete a BTC mainnet balance and UTXO query before continuing.","下一步需要先完成一次":"The next step requires a completed","余额与 UTXO 查询。":"balance and UTXO query.","先在观察地址页查询余额与 UTXO":"Query balance and UTXOs on the Watch Addresses page first","先查询余额":"Query balance first","转账设置":"Transaction settings","当前主网 · 只观察，不接触私钥":"Current mainnet · Watch-only, no private keys","与 nextBTC Wallet 一致的转款步骤。当前为观察地址交易：在线构建 PSBT，离线设备签名。":"Same transaction workflow as nextBTC Wallet. Build PSBT online from watch-only addresses and sign on an offline device.","付款来源 · 选择发送地址（可多选）":"Funding sources · Select sending addresses (multiple allowed)","支持导入的多个观察地址，勾选项才会参与交易":"Multiple watched addresses supported; only checked addresses are used.","请先在“观察地址”页面添加地址并查询 UTXO。":"Add watch addresses and query UTXOs on the Watch Addresses page first.","常用收款地址":"Saved recipients","保存失败：":"Save failed: ","输入收款地址备注，例如：朋友、交易所":"Enter a recipient label, e.g. Friend, Exchange","常用地址只保存在本地浏览器；请独立核对，不依赖地址标签识别收款方。":"Saved recipients remain in this browser. Verify recipients independently; never rely solely on labels.","发送金额（":"Amount to send (","发送金额":"Amount sent","已选择全部可用余额，手续费将自动扣除。":"All available funds selected; the fee will be deducted automatically.","尚未获取实时手续费建议。":"Live fee recommendations not yet available.","当前费率：":"Current fee rate: ","当前费率：3 sat/vB":"Current rate: 3 sat/vB","输入 1–1000，最多两位小数":"Enter 1–1000, up to two decimal places","手续费越低，确认时间可能越长。":"Lower fees may mean longer confirmation times.","请选择找零地址":"Select a change address","自定义找零地址…":"Custom change address…","输入当前网络地址（1… / 3… / bc1q…）":"Enter current network address (1… / 3… / bc1q…)","务必确认掌握该地址的私钥；错误的找零地址可能造成永久损失。":"Ensure you control the private key for this address. An incorrect change address could cause permanent loss.","我已确认自定义找零地址由我控制，并已在离线环境核对。":"I confirm I control this change address and verified it offline.","默认仅保存在本机，不上链":"Stored locally by default; not written on-chain","仅用于本机识别本次交易，不写入区块链":"Local reference only; not written to the blockchain","本测试版仅支持本地备注，不提供 OP_RETURN 上链功能。":"This test version supports local notes only; OP_RETURN on-chain notes are unavailable.","等待准备":"Ready to begin","交易确认 · 核对并导出 PSBT":"Transaction review · Verify and export PSBT","请核对付款来源、收款地址、发送金额、找零地址、找零金额和矿工手续费。随后移交离线签名工具。":"Review funding sources, recipient, amount, change address, change amount, and miner fee before transferring to the offline signer.","二维码仅用于简短 PSBT；过长时请使用文件传输。":"QR code is for short PSBTs; use file transfer for longer ones.","这是观察地址构建的未签名交易。用「比特币离线交易签名工具」核对并签名。在线页面永不接触私钥。":"This is an unsigned watch-only transaction. Review and sign it using the Bitcoin Offline Transaction Signer. The online page never handles private keys.","比特币离线交易签名工具":"Bitcoin Offline Transaction Signer","离线签名结果导入":"Import offline signature","第 2 步：离线设备签名后，把已签名交易 HEX 导入这里核验和广播。没有原始 PSBT 时，请使用“独立广播”入口。":"Step 2: Sign offline, then import the signed transaction HEX here for verification and broadcasting. Without the original PSBT, use Standalone Broadcast.","签名交易 HEX":"Signed transaction HEX","在离线签名工具导出后，粘贴 Raw Transaction HEX":"Paste Raw Transaction HEX exported by the offline signer","选择已签名文件（HEX / TXT / JSON）":"Select signed file (HEX / TXT / JSON)","或导入 HEX / TXT / JSON 文件":"Or import a HEX / TXT / JSON file","核验已签名交易":"Verify signed transaction","签名核验成功":"Signature verified","我已在离线设备核对收款地址、找零地址、金额及手续费，确认向当前选择的主网广播。":"I verified the recipient, change address, amount, and fee offline, and authorize broadcast to the selected mainnet.","即使 PSBT 草稿已丢失，也可以直接导入完整的已签名 HEX。":"Even if the PSBT draft is lost, you can import complete signed HEX directly.","独立广播不会自动判断哪个输出是找零。将显示每个输出的地址和金额；手续费必须从当前 BTC 主网数据服务查询父交易后计算。与原始 PSBT 的逐项一致性在此模式下无法证明。":"Standalone broadcast cannot identify change outputs automatically. All outputs are displayed, and the fee is derived from parent transactions on the current BTC mainnet. Matching the original PSBT cannot be proved in this mode.","查询父交易并核验签名":"Fetch parent transactions and verify signatures","我已逐项核对全部输出，了解此处无法凭 HEX 判定找零，确认向 Bitcoin 主网广播。":"I reviewed all outputs, understand HEX alone cannot identify change, and authorize broadcast to Bitcoin mainnet.","下载本页面 HTML 到本地":"Download this HTML for local use","开源可审计的单文件 HTML · 无在线私钥功能 · 本工具不提供投资建议":"Auditable open-source single-file HTML · No online private keys · This tool does not provide investment advice","已选择 0 个地址":"0 addresses selected","已选择 0 / 0":"Selected 0 / 0","已选择 ":"Selected "," 个地址":" addresses"," 个来源地址 · 可用 ":" source addresses · Available ","余额待查询":"Balance not queried","刷新余额后显示 UTXO":"Refresh balance to see UTXOs","移除":"Remove","已完成余额查询，可进入发送页面":"Balance queried; Send is available","已导入 ":"Imported "," 个地址，请点击“查询余额与 UTXO”后再进入发送页面。":" addresses. Query Balance & UTXOs before opening Send.","余额与 UTXO 已查询（区块 ":"Balance and UTXOs queried (block ","），可以继续下一步；构建交易前还会重新核验 UTXO。":"). You may proceed; UTXOs will be reverified before building.","请先导入公开地址，并完成当前网络余额与 UTXO 查询。":"Import public addresses and query balance and UTXOs for this network first.","已添加 ":"Added "," 个公开地址。请点击查询余额。":" public addresses. Query balance to continue.","一次最多观察 ":"Maximum watched addresses: ","统一最多观察 10 个地址":"Maximum 10 watched addresses across either network","观察地址已清空":"Watchlist cleared","输入的地址已经存在":"These addresses are already in the watchlist","请先粘贴至少一个公开地址":"Paste at least one public address","请先添加至少一个观察地址，再查询余额与 UTXO。":"Add at least one watch address before querying UTXOs.","数据服务响应超时":"API request timed out","请先在“观察地址”页面完成一次余额与 UTXO 查询，再进入发送页面。":"Complete a balance and UTXO query on Watch Addresses before entering Send.","观察地址或数据服务在查询期间发生变化，请重新查询":"Watch addresses or API changed during the query; please retry.","余额查询进行中，请完成后再清空观察列表。":"Balance query in progress. Clear the list after it finishes.","网络或观察地址已改变，请重新输入":"Network or watch addresses changed; re-enter them.","网络或观察地址已改变，请在当前网络重新添加":"Network or watch addresses changed; re-add on the current network.","已更新至区块 ":"Updated to block "," · 已确认、未花费 UTXO · ":" · Confirmed, unspent UTXOs · "," 笔":" items"," UTXO 查询完成。区块高度 ":" UTXO query completed. Block height ","请检查证书信任、CORS 和 Index Server 状态。":"Check certificate trust, CORS, and Index Server status.","已恢复 ":"Restored "," 的 ":": "," 个观察地址，请重新查询余额与 UTXO。":" watched addresses; query balance and UTXOs again.","，恢复 ":"; restored "," 个本网络观察地址。请点击下一步重新查询余额。":" watch addresses for this network. Click Next to query balance again.","已切换至":"Switched to ","当前有交易操作正在执行，完成后再切换网络。":"A transaction operation is running. Switch networks after it finishes.","切换后读取观察地址失败：":"Failed to restore watch addresses after switching: ","加载观察地址失败：":"Failed to load watch addresses: ","正在核验交易…":"Verifying transaction…","构建失败：":"Build failed: ","核验失败：":"Verification failed: ","独立广播核验失败：":"Standalone broadcast verification failed: ","PSBT 构建完成，已核验父交易、余额和输入花费状态。":"PSBT built. Parent transactions, balances, and input spend status verified.","PSBT 构建成功 · 请离线签名":"PSBT built · Sign offline","核验父交易 ":"Verifying parent transaction ","实际付款地址 ":"Actual sending address ","输入数量":"Input count","区块高度":"Block height","主网交易 ID":"Mainnet transaction ID","实际费率":"Actual fee rate","已核验签名":"Verified signatures","实际交易大小":"Actual transaction size","已准备本会话 PSBT，现可导入离线签名的交易 HEX 进行逐项核验。":"The PSBT for this session is ready. You may now import signed HEX for complete verification."," 字符。":" characters.","超过单张二维码可靠传输限制（640），无法显示二维码。请使用 .psbt / .json 文件传输。":"Exceeds reliable single-QR capacity (640). Use a .psbt / .json file.","可显示二维码，也可使用文件传输。":"QR code is available; file transfer also works.","已核验 ":"Verified "," 个签名与链上父交易。请检查所有输出后确认。":" signatures and parent transactions. Review all outputs before confirming.","签名及交易输出与本会话原始 PSBT 完全一致。请人工核对后广播。":"Signatures and transaction outputs match the original PSBT. Review before broadcasting.","全部输出（无法自动判定找零）":"All outputs (change cannot be identified automatically)","序号":"#","输出地址 / 脚本":"Output address / script","金额 (":"Amount (","总输入":"Total inputs","输入签名":"Input signatures"," 个 · ECDSA 已验证":" · ECDSA verified","此交易已经确认":"This transaction is already confirmed","此交易已在":"This transaction is already in the","内存池中":" mempool","广播已核验交易至":"Broadcast verified transaction to ","广播交易至":"Broadcast transaction to ","我已逐项核对全部输出，了解此处无法凭 HEX 判定找零，确认向":"I reviewed all outputs, understand HEX cannot identify change, and authorize broadcast to ","广播。":".","已提交 ":"Submitted "," 交易：":" transaction: ","。请查询确认状态。":". Check confirmation status.","广播状态未确认：":"Broadcast status unconfirmed: ","。如已发出请求，请先按 TXID 查询，不要直接重试。":". If already submitted, check the TXID before retrying.","无法自动复制，请展开原始数据后手动复制":"Unable to copy automatically. Expand the raw data and copy it manually.","已复制完整数据":"Complete data copied","签名文件已导入，请先执行核验。":"Signed file imported; verify it before broadcasting.","常用收款地址已保存到本机。":"Recipient saved locally.","请填写地址标签":"Enter an address label","自定义费率格式不正确":"Invalid custom fee rate","实时手续费获取失败：":"Live fee lookup failed: ","。当前预设值仅为本地参考，不代表实时推荐。":". The current presets are local estimates, not live recommendations.","已获取当前网络手续费建议":"Current network fee recommendations received","实时 API":"Live API","证书检查地址无效":"Invalid certificate-check URL","nextBTC 已重新连接，正在自动更新余额与 UTXO。":"nextBTC reconnected. Automatically refreshing balance and UTXOs.","请允许浏览器打开证书检查页面，再手动信任服务器证书。":"Allow the certificate-check page to open, then manually trust the server certificate.","无法打开证书检查页面：":"Cannot open certificate-check page: ","已生成不包含当前观察地址和签名交易数据的干净 HTML 副本。":"Downloaded a clean HTML copy without watch addresses or signed transaction data.","自下载失败：":"Self-download failed: ","请输入 Sats 整数":"Enter an integer number of sats","计算全部余额失败：":"Max balance calculation failed: ","请先填写收款地址，再点击“全部余额”以计算扣除手续费后的实际金额。":"Enter a recipient address before clicking Max balance to calculate the amount after fees.","金额超出有效范围":"Amount is out of range","仅接受当前主网公开地址（1、3、bc1q），不支持 bc1p 输入":"Only supported mainnet public addresses (1, 3, bc1q) are accepted; bc1p is not supported.","检测到疑似 WIF 私钥：在线工具严禁导入私钥":"Possible WIF private key detected. Never import private keys into the online tool.","Index Server 链身份不符":"Index Server chain identity mismatch","nextBTC 索引未同步或状态异常":"nextBTC index is not synced or healthy","nextBTC 内存池快照不可用或已过期":"nextBTC mempool snapshot unavailable or stale","Index Server 缺少 ":"Index Server lacks "," 能力；请检查 V1.0.38、funding_enabled = true 及服务配置":" capability. Check V1.0.38, funding_enabled=true, and server configuration.","Index Server 请求受限（HTTP 429），请至少等待 ":"Index Server rate limited (HTTP 429). Wait at least "," 秒后重试；工具不会连续占用服务配额。":" seconds before retrying. This tool will not exhaust the server quota."," · 只观察，不接触私钥":" · Watch-only; private keys never handled","即使 PSBT 草稿已丢失，也可以直接导入完整的已签名 HEX；当前目标网络：":"You can import signed transaction HEX even if the PSBT draft is lost. Target network: ","独立广播不会自动判断哪个输出是找零。将显示每个输出的地址和金额；手续费通过当前网络父交易数据计算。没有原始 PSBT 时，无法证明与原始交易意图一致。":"Standalone broadcast cannot identify change automatically. All output addresses and amounts are shown. The fee is calculated from verified parent transactions on the selected network. Without the original PSBT, the original transaction intent cannot be confirmed."};
 const LANG_KEY='brainwallet_online_builder_language_v032';
 let current='zh-CN';
 const originals=new WeakMap(),renderedText=new WeakMap(),attrOriginals=new WeakMap(),renderedAttrs=new WeakMap();
@@ -2052,7 +2056,7 @@ function setLanguage(lang,{persist=true}={}){
  if(persist){try{localStorage.setItem(LANG_KEY,current);}catch{}}
  for(const b of document.querySelectorAll('.lang-switch [data-lang]'))b.classList.toggle('active',b.dataset.lang===current);
  translateElement(document.body);
- document.title=current==='en'?'BrainWallet Online Transaction Builder V0.3.4':'高级脑在线交易构建工具 V0.3.4';
+ document.title=current==='en'?'BrainWallet Online Transaction Builder V0.3.5':'高级脑在线交易构建工具 V0.3.5';
 }
 window.brainwalletSetLanguage=setLanguage;document.getElementById('bwLanguage').onclick=()=>setLanguage(current==='en'?'zh-CN':'en');
 for(const b of document.querySelectorAll('.lang-switch [data-lang]'))b.addEventListener('click',()=>setLanguage(b.dataset.lang));
