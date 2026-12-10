@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 
 <html data-theme="dark" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="default-src 'none'; script-src 'sha256-apL6hbnBqBJVJkT4GCWIOZl5iRKOXJmxhDUuLBkTCpI=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/><meta content="dark light" name="color-scheme"/>
-<title>比特币离线交易签名工具 · V0.8.18</title><style>*{box-sizing:border-box}
+<meta content="default-src 'none'; script-src 'sha256-sNN+wcBGKG/mJnX2kjEdULO9b0r4osXkJBThUrgBqis=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/><meta content="dark light" name="color-scheme"/>
+<title>比特币离线交易签名工具 · V0.8.20</title><style>*{box-sizing:border-box}
 :root{color-scheme:light;--bg:#f4f7fa;--paper:#fff;--text:#162d42;--muted:#4e6576;--line:#cdd9e1;--accent:#007864;--accent2:#005b4c;--wash:#e1f4ed;--ink:#103647;--warn:#76440d;--warnbg:#fff4dc;--danger:#862c34;--dangerbg:#ffecef;font:16px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--bg:#101c26;--paper:#172936;--text:#edf5f9;--muted:#b2c4ce;--line:#36505e;--accent:#68dcbb;--accent2:#8ce6cd;--wash:#193d37;--ink:#0a1c28;--warn:#f8d29b;--warnbg:#3d3323;--danger:#ffc3c6;--dangerbg:#4b2830}
 .trust-path{display:flex;align-items:center;flex-wrap:wrap;gap:.45em;margin:.6em 0}.trust-path span{border:1px solid currentColor;border-radius:6px;padding:.35em}#activity{position:sticky;top:0;z-index:3;background:var(--bg)}.meter{height:5px;background:#cdd8d4;overflow:hidden;margin-bottom:.5rem}.meter i{display:block;width:32%;height:100%;background:#29846f;animation:move 1s ease-in-out infinite alternate}@keyframes move{from{transform:translateX(-15%)}to{transform:translateX(230%)}}@media(prefers-reduced-motion:reduce){.meter i{animation:none}}#tiers{border:0;padding:0;margin:1em 0}#tiers label{display:inline-block;margin-right:.35em}#tiers input{position:absolute;opacity:0}#tiers span{cursor:pointer;display:inline-block;border:1px solid currentColor;border-radius:8px;padding:.45em 1em}#tiers input:checked+span{background:#075749;color:white}#tiers input:focus-visible+span{outline:3px solid #d58917}#networkName{border-left:4px solid #ce8419;padding-left:.45em}body[data-chain=nextbtc] #networkName{border-color:#8679f9}body{margin:0;background:var(--bg);color:var(--text)}header{background:var(--ink);color:white}.top{max-width:1320px;margin:auto;min-height:66px;display:flex;align-items:center;gap:16px;padding:0 clamp(16px,4vw,60px)}.brand{display:flex;align-items:center;gap:11px;font:700 22px/1.2 "Segoe UI",sans-serif;letter-spacing:-.8px}.brandmark{display:grid;place-items:center;background:#5be1ac;color:#0a3c36;border-radius:10px;width:33px;height:33px;font-size:25px;transform:rotate(-6deg)}.edition{font-size:13px;color:#aec4ce;border-left:1px solid #52707b;padding-left:14px}.toolbar{display:flex;gap:8px;margin-left:auto}.quiet{background:transparent;color:#fff;border:1px solid #5e7b88;padding:6px 12px;min-height:38px}.layout{max-width:1320px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr);gap:clamp(20px,4vw,64px);padding:36px clamp(16px,4vw,60px)}.rail{align-self:start;position:sticky;top:24px}.rail-title,.mode-caption{font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--muted)}.rail-title{margin-bottom:12px}.active-tool{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--wash);border-radius:8px;color:var(--accent);font-weight:700}.tool-icon{font-size:19px}.rail-settings{padding:20px 2px;border-bottom:1px solid var(--line)}.setting{display:flex;justify-content:space-between;align-items:center;font-size:15px;cursor:pointer}.setting input{width:34px;height:20px;appearance:none;background:var(--line);border:0;border-radius:20px;padding:3px;cursor:pointer}.setting input:before{content:'';display:block;width:14px;height:14px;background:white;border-radius:50%}.setting input:checked{background:var(--accent)}.setting input:checked:before{transform:translateX(14px)}.runtime{padding:18px 2px;display:grid;font-size:14px}.version,small,.muted{color:var(--muted)}.version{margin-top:10px;font-family:monospace}main{min-width:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;line-height:1.15;margin:8px 0 10px}h2{font-size:21px;letter-spacing:-.025em}h3{font-size:17px}.pagehead{margin-bottom:24px}.pagehead p,small{color:var(--muted)}.mode-caption{color:var(--accent);display:flex;align-items:center;gap:9px}.line{width:23px;height:3px;background:var(--accent)}.panel{padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:13px;background:var(--paper);margin:0 0 16px;box-shadow:0 2px 5px #132a3a06}.section-head{display:flex;align-items:center;gap:11px;margin-bottom:17px}.step{display:grid;place-items:center;border-radius:7px;width:28px;height:28px;background:var(--wash);color:var(--accent);font:700 14px monospace}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{min-width:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px;margin:9px 0 14px;font-size:15px;font-weight:600}.field span,legend{overflow-wrap:anywhere}.field small{font-weight:400}.field input,.field select,.field textarea{width:100%}input,textarea,select,button{font:inherit}input:not([type=checkbox]):not([type=radio]),textarea,select{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:7px;padding:10px 12px;max-width:100%;min-width:0}textarea{resize:vertical;display:block;width:100%}input[type=checkbox],input[type=radio]{accent-color:var(--accent)}button{border-radius:7px;cursor:pointer;font-weight:650;min-height:42px}button:not(.quiet){background:var(--paper);color:var(--text);border:1px solid var(--line);padding:8px 15px}button.primary{color:#fff;background:#007864;border-color:#007864}button:disabled{opacity:.55;cursor:default}button:hover:not(:disabled){filter:brightness(.93)}:focus-visible{outline:3px solid #509bd2;outline-offset:2px}.mono,code,pre,.address{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}.notice{padding:12px 15px;background:var(--wash);border-radius:8px;margin:12px 0;overflow-wrap:anywhere}.notice.error,.error{background:var(--dangerbg);color:var(--danger)}.notice.warning,.notice.warn{background:var(--warnbg);color:var(--warn)}.result{border-left:3px solid var(--accent);background:var(--bg);padding:12px 16px;margin:12px 0;overflow-wrap:anywhere}.funds{display:flex;gap:28px;flex-wrap:wrap;margin-top:16px}.funds strong{display:block;font-size:22px;letter-spacing:-.025em}.summary-line{padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.summary-line small{display:block}.coins label{display:block;padding:7px 0;font-size:14px;overflow-wrap:anywhere}button,input,select,textarea{touch-action:manipulation}details{margin:10px 0}summary{cursor:pointer;font-weight:600}footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:22px 0}canvas,img,video{max-width:100%}fieldset{min-width:0;border:1px solid var(--line);border-radius:8px}table{max-width:100%;overflow-wrap:anywhere}pre{max-height:260px;overflow:auto}
@@ -43,12 +43,27 @@ footer.release-footer{align-items:flex-start;border-top:1px solid var(--line);pa
 /* Product naming: keep brand readable without pushing controls off small screens. */
 .brand-name{min-width:0;overflow-wrap:anywhere}.brandmark{flex:0 0 33px}.toolbar{flex-shrink:0}
 @media(max-width:660px){.top{flex-wrap:wrap;padding-top:9px;padding-bottom:9px;row-gap:8px}.brand{font-size:16px;min-width:0;flex:1 1 calc(100% - 125px)}.brand-name{max-width:100%}}
+
+/* BrainWallet shared visual identity */
+:root,:root[data-theme=dark]{color-scheme:dark;--bg:#0d1219;--panel:#151e29;--panel2:#192532;--layer:#151e29;--card:#192532;--raised:#223140;--paper:#151e29;--field:#101820;--line:#2b3948;--border:#2b3948;--text:#edf3f8;--ink:#edf3f8;--muted:#a8b6c5;--soft:#8496a8;--accent:#f39a38;--accent2:#ffbd70;--green:#62d6ae;--blue:#80b9ff;--good:#62d6ae;--error:#ffa6ac;--wash:#30271e;--shadow:0 12px 32px #0002}
+:root[data-theme=light]{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--panel2:#f0f2f5;--layer:#fff;--card:#fff;--raised:#eef1f5;--paper:#fff;--field:#f8fafc;--line:#d5dce4;--border:#d5dce4;--text:#202b39;--ink:#202b39;--muted:#526174;--soft:#627286;--accent:#a8540b;--accent2:#8b450a;--green:#08794e;--blue:#245ca4;--good:#08794e;--error:#9c2738;--wash:#fff1e0;--shadow:0 12px 32px #2233440c}
+body{background:radial-gradient(ellipse at 50% -20%,rgba(243,154,56,.13),transparent 42%),var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.brandmark,.coin{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:linear-gradient(145deg,#ffbd70,#e98222);color:#20170e;font-size:23px;font-weight:900;transform:none;box-shadow:0 7px 24px #f39a3833}
+.bw-controls,.top-actions,.header-actions,.toolbar.bw-header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bw-control,button.bw-control{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:600 13px/1.3 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:none}
+.bw-control:hover{border-color:var(--accent);color:var(--accent)}.bw-control:focus-visible,.bw-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.bw-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:32px 0 0;padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:left;line-height:1.7}
+.bw-footer-meta{display:grid;gap:5px;min-width:0}.bw-footer strong{color:var(--text);font-size:13px}.bw-footer-links{display:flex;flex-wrap:wrap;gap:6px 16px}.bw-footer a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}.bw-footer a:hover{text-decoration:underline}.bw-footer-action{display:grid;gap:5px;align-items:start}.bw-footer-action button{background:#f39a38;color:#21180e;border-color:#f39a38;font-weight:700}.bw-footer small{font-size:12px;color:var(--muted)}
+@media(max-width:650px){.bw-footer{flex-direction:column;align-items:stretch}.bw-footer-action{justify-items:start}.bw-control,button.bw-control{padding:7px 10px}}
+
+header{background:var(--panel);color:var(--text);border-bottom:1px solid var(--line)}.edition{color:var(--muted);border-color:var(--line)}.primary{background:#f39a38;color:#21180e;border-color:#f39a38}.bw-footer{margin:20px clamp(16px,4vw,60px)}
+
 </style></head>
 <body><header><div class="top"><div class="brand"><span aria-hidden="true" class="brandmark">₿</span><span class="brand-name" data-en="Bitcoin Offline Transaction Signer">比特币离线交易签名工具</span></div><span class="edition" data-en="BrainWallet · HTML Edition">高级脑 · HTML 版</span>
-<div class="toolbar"><button class="quiet" id="language" type="button">English</button><button aria-label="切换深浅主题 / Toggle theme" aria-pressed="true" class="quiet" id="theme" type="button">◐</button></div></div></header>
+<div class="toolbar"><button class="quiet bw-control" id="language" type="button">English</button><button aria-label="切换深浅主题 / Toggle theme" aria-pressed="true" class="quiet bw-control" id="theme" type="button">☀ 明亮</button></div></div></header>
 <div class="layout"><aside class="rail"><div class="rail-title" data-en="WORKSPACE">工作区</div><div class="active-tool"><span class="tool-icon">◇</span><span data-en="Bitcoin Offline Signer">比特币离线签名</span></div>
 
-<div class="runtime"><div class="version">V0.8.18</div></div></aside>
+<div class="runtime"><div class="version">V0.8.20</div></div></aside>
 <main><div class="pagehead"><div class="mode-caption"><span class="line"></span><span data-en="SIGN OFFLINE">离线签署</span></div><h1 data-en="Bitcoin Offline Transaction Signer">比特币离线交易签名工具</h1><p data-en="Use a trusted, disconnected device and review every output before signing.">请在真正断网的可信设备上，核对每一笔付款后签名。</p></div>
 <section aria-live="polite" class="notice" hidden="" id="activity"><div aria-labelledby="activity-label" class="meter" role="progressbar"><i></i></div><span id="activity-label"></span> <button class="quiet" data-en="Cancel" id="activity-stop" type="button">取消</button></section><div aria-live="polite" hidden="" id="status" role="status"></div>
 <div id="sign-workspace">
@@ -67,13 +82,7 @@ footer.release-footer{align-items:flex-start;border-top:1px solid var(--line);pa
 <div class="row"><button class="primary" data-en="Sign offline" disabled="" id="sign" type="button">离线签名</button><button class="secondary" data-en="Cancel and clear keys" id="cancel-sign" type="button">取消并清除私钥</button></div><div class="feedback-slot" id="sign-feedback"></div></section>
 <section class="panel" hidden="" id="signed-panel"><div class="section-head"><span class="step">4</span><h2 data-en="Signed transaction">已签交易</h2></div><p id="signed-details"></p><div id="raw-export"></div><div class="feedback-slot" id="signed-feedback"></div></section>
 </div>
-<footer class="release-footer"><div class="release-meta">
-<strong data-en="© 2026 Da Ge (@btcdage) · Bitcoin Offline Transaction Signer">© 2026 达哥（@btcdage） · 比特币离线交易签名工具</strong>
-<span data-en="Bitcoin Offline Transaction Signer · V0.8.18">比特币离线交易签名工具 · V0.8.18</span>
-<div class="release-links"><span>工具中心：</span><a href="./index.html">高级脑 Bitcoin 工具中心</a><span data-en="Website:">官方网站：</span><a href="https://btcdage.rf.gd/" target="_blank" rel="noopener noreferrer">btcdage.rf.gd</a><span data-en="Mirror:">镜像：</span><a href="https://btcdage2011.github.io/" target="_blank" rel="noopener noreferrer">btcdage2011.github.io</a><span data-en="GitHub source:">GitHub 开源：</span><a href="https://github.com/btcdage2000/BrainWalletSigner" target="_blank" rel="noopener noreferrer" title="GitHub · BrainWalletSigner">github.com/btcdage2000/BrainWalletSigner</a></div>
-<small data-en="Completely offline signing · Single-file HTML · Source can be inspected locally. Third-party license notices are retained.">完全离线签名 · 单文件 HTML · 可直接查看源码并本地审计。第三方组件的原有许可证声明予以保留。</small>
-</div><div class="release-actions"><button class="primary" id="download-page" type="button" data-en="Download this HTML page">下载本页面 HTML 到本地</button>
-<small role="status" aria-live="polite" id="download-page-feedback"></small></div></footer></main></div>
+<footer class="bw-footer"><div class="bw-footer-meta"><strong data-en="© 2026 Da Ge (@btcdage) · BrainWallet Bitcoin Tools">© 2026 达哥（@btcdage） · BrainWallet Bitcoin Tools</strong><span>Bitcoin Offline Transaction Signer · V0.8.20</span><div class="bw-footer-links"><a href="https://btcdage.rf.gd/" target="_blank" rel="noopener noreferrer" data-en="Official website · btcdage.rf.gd">囤饼之道官网 · btcdage.rf.gd</a><a href="https://btcdage2011.github.io/" target="_blank" rel="noopener noreferrer" data-en="Mirror website · btcdage2011.github.io">镜像网站 · btcdage2011.github.io</a><a href="https://github.com/btcdage2000/BrainWalletGenerator" target="_blank" rel="noopener noreferrer" data-en="BrainWalletGenerator">BrainWalletGenerator</a><a href="https://github.com/btcdage2000/BrainWalletSigner" target="_blank" rel="noopener noreferrer" data-en="BrainWalletSigner">BrainWalletSigner</a></div><small data-en="Completely offline signing · Single-file HTML · Local audit · Third-party licenses retained">完全离线签名 · 单文件 HTML · 可本地审计 · 保留第三方许可证</small></div><div class="bw-footer-action"><button type="button" class="bw-control" id="download-page" data-en="Download this HTML page">下载本页面 HTML 到本地</button><small id="download-page-feedback" role="status" aria-live="polite"></small></div></footer></main></div>
 <script>(()=>{
 /*
 The MIT License (MIT)
@@ -448,17 +457,18 @@ function error(err) {
 // The supported chains share the same signing, address and WIF parameters.
 // Use their common byte format internally; do not choose or display a chain.
 function network() {return 'mainnet';}
+function paintBwTheme(){const dark=document.documentElement.dataset.theme==='dark';$('theme').textContent=dark?t('☀ 明亮','☀ Light'):t('☾ 暗色','☾ Dark');}
 function init(){
   require("activity.js").init(status);
   $('language').onclick=()=>{
     language=language==='zh'?'en':'zh';
     document.documentElement.lang=t('zh-CN','en');
-    translate(); document.title=t('比特币离线交易签名工具 · V0.8.18','Bitcoin Offline Transaction Signer · V0.8.18'); $('language').textContent=t('English','中文');
+    translate(); document.title=t('比特币离线交易签名工具 · V0.8.20','Bitcoin Offline Transaction Signer · V0.8.20'); $('language').textContent=t('English','中文');paintBwTheme();
     if(feedbackMessage)status(...feedbackMessage); window.dispatchEvent(new Event('bw-language'));
   };
   $('theme').onclick=()=>{
     document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
-    $('theme').setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));
+    $('theme').setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));paintBwTheme();
   };
   translate();
 }
@@ -3891,7 +3901,7 @@ function mountExport(root,common){
         const check=make('p','mono');check.textContent='SHA256 · '+checked.digest;display.append(check);
         exportAction(display,common,'保存二维码','Save QR','png',()=>new Promise((resolve,reject)=>canvas.toBlob(blob=>{
           if(!blob){reject(Error('二维码图片生成失败 / QR image encoding failed'));return;}
-          if(root.contains(canvas))save(blob,'Bitcoin-Offline-Signer-QR-V0.8.18.png');resolve();
+          if(root.contains(canvas))save(blob,'Bitcoin-Offline-Signer-QR-V0.8.20.png');resolve();
         })),downloading);
       }catch{opened=false;display.replaceChildren();qrButton.hidden=true;message('unavailable');}
     }
@@ -16565,9 +16575,7 @@ if(downloadPageButton){
         const lastSegment=window.location.pathname.split('/').pop() || '';
         currentName=decodeURIComponent(lastSegment);
       }catch(_){currentName='';}
-      link.download=/^[^\x00-\x1f\x7f<>:\"\\|?*]+\.html?$/i.test(currentName)
-        ? currentName
-        : 'Bitcoin_Offline_Transaction_Signer.html';
+      link.download='Bitcoin_Offline_Transaction_Signer.html';
       document.body.appendChild(link);
       try{link.click();}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);}
       downloadPageFeedback.textContent=english

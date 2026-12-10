@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html data-theme="dark" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,6 +17,30 @@
 @media(max-width:850px){.tools{grid-template-columns:1fr;gap:13px}.tool{min-height:0}.tool .desc{min-height:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.hero{padding:58px 0 38px}.hodl-banner{align-items:flex-start}.hodl-word{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.shell{width:min(100% - 28px,1120px)}.topbar{height:66px}.brandname{font-size:13px}.brandname small{font-size:9px}.brandmark{width:34px;height:34px}.hero{padding:45px 0 32px}.hero p{font-size:14px}.hodl-banner{gap:13px;padding:18px 16px}.hodl-mark{width:42px;height:42px;flex-basis:42px;font-size:25px}.hodl-copy h2{font-size:18px}.steps{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column;gap:4px}.tool{padding:20px 18px}.workflow{padding:20px 17px}.steps{grid-template-columns:1fr;gap:16px 9px}.step{align-items:flex-start}.footer{flex-direction:column}.footer-right{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* BrainWallet shared visual identity */
+:root,:root[data-theme=dark]{color-scheme:dark;--bg:#0d1219;--panel:#151e29;--panel2:#192532;--layer:#151e29;--card:#192532;--raised:#223140;--paper:#151e29;--field:#101820;--line:#2b3948;--border:#2b3948;--text:#edf3f8;--ink:#edf3f8;--muted:#a8b6c5;--soft:#8496a8;--accent:#f39a38;--accent2:#ffbd70;--green:#62d6ae;--blue:#80b9ff;--good:#62d6ae;--error:#ffa6ac;--wash:#30271e;--shadow:0 12px 32px #0002}
+:root[data-theme=light]{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--panel2:#f0f2f5;--layer:#fff;--card:#fff;--raised:#eef1f5;--paper:#fff;--field:#f8fafc;--line:#d5dce4;--border:#d5dce4;--text:#202b39;--ink:#202b39;--muted:#526174;--soft:#627286;--accent:#a8540b;--accent2:#8b450a;--green:#08794e;--blue:#245ca4;--good:#08794e;--error:#9c2738;--wash:#fff1e0;--shadow:0 12px 32px #2233440c}
+body{background:radial-gradient(ellipse at 50% -20%,rgba(243,154,56,.13),transparent 42%),var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+.brandmark,.coin{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:linear-gradient(145deg,#ffbd70,#e98222);color:#20170e;font-size:23px;font-weight:900;transform:none;box-shadow:0 7px 24px #f39a3833}
+.bw-controls,.top-actions,.header-actions,.toolbar.bw-header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bw-control,button.bw-control{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:600 13px/1.3 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:none}
+.bw-control:hover{border-color:var(--accent);color:var(--accent)}.bw-control:focus-visible,.bw-footer a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.bw-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:32px 0 0;padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:left;line-height:1.7}
+.bw-footer-meta{display:grid;gap:5px;min-width:0}.bw-footer strong{color:var(--text);font-size:13px}.bw-footer-links{display:flex;flex-wrap:wrap;gap:6px 16px}.bw-footer a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}.bw-footer a:hover{text-decoration:underline}.bw-footer-action{display:grid;gap:5px;align-items:start}.bw-footer-action button{background:#f39a38;color:#21180e;border-color:#f39a38;font-weight:700}.bw-footer small{font-size:12px;color:var(--muted)}
+@media(max-width:650px){.bw-footer{flex-direction:column;align-items:stretch}.bw-footer-action{justify-items:start}.bw-control,button.bw-control{padding:7px 10px}}
+
+:root[data-theme=light] .hodl-banner,:root[data-theme=light] .tool,:root[data-theme=light] .repo,:root[data-theme=light] .philosophy,:root[data-theme=light] .step,:root[data-theme=light] .notice{background:var(--panel)}
+:root[data-theme=light] .tool:hover{background:var(--panel2)}
+
+
+/* Tool-first homepage */
+.hero{padding:24px 0 22px;text-align:left}.hero .eyebrow,.hero-en{display:none}.hero h1{font-size:clamp(25px,3vw,38px);margin:0 0 7px;letter-spacing:-.02em}.hero p{margin:0;max-width:900px;font-size:14px}
+section[aria-labelledby=toolsTitle]{padding:20px;border:1px solid #8b6236;border-radius:20px;background:linear-gradient(145deg,rgba(243,154,56,.12),transparent 65%),var(--panel);box-shadow:0 12px 35px #0002}
+section[aria-labelledby=toolsTitle] .section-head{margin:0 0 15px}section[aria-labelledby=toolsTitle] h2{font-size:23px;color:var(--accent2)}
+.tool{border:1px solid #8b6236;background:var(--bg);min-height:0;padding:19px;box-shadow:none}.tool:hover,.tool:focus-visible{border-color:#f39a38;box-shadow:0 5px 22px #f39a3826}.tool:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.tool h3{margin:15px 0 5px}.tool .desc{min-height:0;flex:1;margin-bottom:15px}.tool .open{margin-top:17px;padding:10px 14px;border:0;border-radius:9px;background:#f39a38;color:#21180e;font-size:14px;font-weight:750}.tool:hover .open{background:#ffb35e}.tool .arrow{color:inherit}.workflow{margin:24px 0;background:var(--panel)}.hodl-banner{margin:30px 0}.philosophy{margin-top:30px}
+:root[data-theme=light] section[aria-labelledby=toolsTitle]{background:#fff4e5;border-color:#d5a36e}:root[data-theme=light] .tool{background:#fff;border-color:#d5a36e}:root[data-theme=light] .tool:hover{background:#fffaf2}:root[data-theme=light] .tag{background:#eef1f5;border-color:#d5dce4;color:#43546a}:root[data-theme=light] .tag.local{background:#e5f6ee;color:#08794e;border-color:#a9d7bf}:root[data-theme=light] .tag.online{background:#e8f0ff;color:#245ca4;border-color:#b5c9e9}:root[data-theme=light] .security{color:#285647}:root[data-theme=light] .security strong{color:#08794e}
+@media(max-width:760px){.hero{padding:20px 0}.tools{grid-template-columns:1fr}.tool{padding:16px}.tool .desc{margin-bottom:12px}section[aria-labelledby=toolsTitle]{padding:14px}.tool h3{margin-top:10px}.tool .open{margin-top:13px}}
 </style>
 </head>
 <body>
@@ -24,7 +48,7 @@
 <a class="brand" href="./index.html" aria-label="BrainWallet Tools Hub">
 <span class="brandmark" aria-hidden="true">₿</span><span class="brandname"><span data-zh="高级脑 · Bitcoin 工具中心" data-en="BrainWallet · Bitcoin Tools Hub">高级脑 · Bitcoin 工具中心</span><small>BrainWallet Bitcoin Tools</small></span>
 </a>
-<div class="top-actions"><button class="language" id="languageToggle" type="button" aria-label="Switch language">English</button></div>
+<div class="top-actions"><button class="bw-control" id="bwTheme" type="button">☀ 明亮</button><button class="language bw-control" id="languageToggle" type="button" aria-label="Switch language">English</button></div>
 </div></header>
 <main class="shell">
 <section class="hero">
@@ -33,54 +57,25 @@
 <p data-zh="生成属于自己的高级脑钱包地址，将 BTC 囤入其中并长期持有。只有在确实需要支出时，才构建交易、离线签名并广播。" data-en="Generate your own BrainWallet address and hold BTC there for the long term. Build a transaction, sign it offline, and broadcast it only when you actually need to spend.">生成属于自己的高级脑钱包地址，将 BTC 囤入其中并长期持有。只有在确实需要支出时，才构建交易、离线签名并广播。</p>
 <span class="hero-en" data-zh="BrainWallet · Bitcoin Utilities" data-en="BrainWallet · Bitcoin Utilities">BrainWallet · Bitcoin Utilities</span>
 </section>
-<section class="hodl-banner" aria-label="HODL principle">
-  <div class="hodl-mark" aria-hidden="true">₿</div>
-  <div class="hodl-copy">
-    <div class="hodl-kicker" data-zh="核心理念 · HODL" data-en="THE CORE PRINCIPLE · HODL">核心理念 · HODL</div>
-    <h2 data-zh="先囤币，少动币。" data-en="Accumulate Bitcoin. Move it sparingly.">先囤币，少动币。</h2>
-    <p data-zh="先用高级脑工具生成钱包地址，再把 BTC 转入该地址长期持有。在线交易构建不是日常操作入口；只有真正需要花费时，才进入构建、离线签名和广播流程。" data-en="First, use the BrainWallet tools to generate a wallet address. Then transfer BTC to that address and hold it for the long term. Online transaction building is not part of routine use; proceed to transaction building, offline signing, and broadcast only when you genuinely need to spend.">先用高级脑工具生成钱包地址，再把 BTC 转入该地址长期持有。在线交易构建不是日常操作入口；只有真正需要花费时，才进入构建、离线签名和广播流程。</p>
-  </div>
-  <div class="hodl-word" aria-hidden="true">HODL</div>
-</section>
-<section class="philosophy" aria-labelledby="philosophyTitle">
-<div class="section-head"><h2 id="philosophyTitle" data-zh="人饼合一：把密钥主权掌握在自己手中" data-en="Human–Bitcoin Unity: Keep Control of Your Own Keys">人饼合一：把密钥主权掌握在自己手中</h2><p data-zh="个人材料 · 秘密规则 · 确定性计算" data-en="Personal source material · Secret rules · Deterministic computation">个人材料 · 秘密规则 · 确定性计算</p></div>
-<p class="philosophy-lead" data-zh="高级脑关注的，不只是怎样生成一个地址，而是谁掌握生成秘密的材料、规则和复现能力。使用者自主选择长期理解和掌握的信息指针 x，设计并保管自己的秘密规则 F，再通过公开、可检查的确定性计算得到结果。工具负责忠实执行步骤；真正需要长期掌握的，是人自己的材料、规则与责任。" data-en="The BrainWallet approach is about more than generating an address. It asks who controls the material, the rules, and the ability to reproduce the secret. Users choose information pointers x that they understand and can retain over time, design and safeguard their own secret rules F, and use public, inspectable deterministic computation to derive the result. The tool faithfully carries out the steps; the material, rules, and responsibility remain with the individual.">高级脑关注的，不只是怎样生成一个地址，而是谁掌握生成秘密的材料、规则和复现能力。使用者自主选择长期理解和掌握的信息指针 x，设计并保管自己的秘密规则 F，再通过公开、可检查的确定性计算得到结果。工具负责忠实执行步骤；真正需要长期掌握的，是人自己的材料、规则与责任。</p>
-<div class="principles">
-<article class="principle"><div class="principle-index">01 / HUMAN</div><h3 data-zh="人：选择自己的信息指针" data-en="The Individual: Choose Your Own Information Pointers">人：选择自己的信息指针</h3><p data-zh="材料来自本人真正理解、能够长期记忆或可靠保存的内容。它不是简单地把生日、姓名等公开信息直接当作密码，而是由使用者审慎选择、组合并保护自己的秘密材料。" data-en="The source material should come from information you genuinely understand and can remember over time or preserve securely. Rather than using public facts such as birthdays or names directly as passwords, you carefully select, combine, and protect your own secret material.">材料来自本人真正理解、能够长期记忆或可靠保存的内容。它不是简单地把生日、姓名等公开信息直接当作密码，而是由使用者审慎选择、组合并保护自己的秘密材料。</p></article>
-<article class="principle"><div class="principle-index">02 / RULES</div><h3 data-zh="规则：F 由自己设计并掌握" data-en="Rules: Design and Control Your Own F">规则：F 由自己设计并掌握</h3><p data-zh="F 可以规定材料来源、编码方式、组合顺序、迭代过程和其他确定性步骤。规则应当能够被本人准确记录、理解和复现，同时避免泄露给无关的人。" data-en="F can specify where the material comes from, how it is encoded, the order in which it is combined, the iteration process, and other deterministic steps. You should be able to record, understand, and reproduce the rules accurately while keeping them from unauthorized disclosure.">F 可以规定材料来源、编码方式、组合顺序、迭代过程和其他确定性步骤。规则应当能够被本人准确记录、理解和复现，同时避免泄露给无关的人。</p></article>
-<article class="principle"><div class="principle-index">03 / COMPUTATION</div><h3 data-zh="计算：固定输入，稳定复现" data-en="Computation: Fixed Inputs, Reproducible Results">计算：固定输入，稳定复现</h3><p data-zh="当材料与规则确定后，同样的输入经过同样的步骤会得到同样的结果。SHA-256 等公开算法提供可独立实现和核验的计算基础。" data-en="Once the material and rules are fixed, the same inputs processed through the same steps always produce the same result. Public algorithms such as SHA-256 provide a computational foundation that can be independently implemented and verified.">当材料与规则确定后，同样的输入经过同样的步骤会得到同样的结果。SHA-256 等公开算法提供可独立实现和核验的计算基础。</p><span class="formula">K = SHA-256(F(x))</span></article>
-</div>
-<p class="manifesto" data-zh="I COME, I SEE, I HODL. 先理解规则，再掌握密钥；先建立自己的安全体系，再对自己的资产负责。" data-en="I COME, I SEE, I HODL. Understand the rules before taking control of your keys. Build your own security framework, and take responsibility for your assets.">I COME, I SEE, I HODL. 先理解规则，再掌握密钥；先建立自己的安全体系，再对自己的资产负责。</p>
-<p class="philosophy-lead" style="margin-top:14px;font-size:12px" data-zh="与常见的“随机熵生成 → 助记词编码”路径不同，高级脑强调由本人选择材料、设计规则，再以确定性计算复现结果。这是不同于 BIP39 的另一种信任模型：减少对钱包软件内部随机数源的依赖，把材料、规则与复现能力掌握在自己手中。" data-en="Unlike the common “random entropy generation → mnemonic encoding” approach, BrainWallet emphasizes choosing the source material and designing the rules yourself, then reproducing the result through deterministic computation. This is not a claim that BrainWallet is categorically more or less secure than BIP39. It is a different trust model: reducing reliance on the random-number source built into wallet software and keeping the material, rules, and ability to reproduce the result under your own control.">与常见的“随机熵生成 → 助记词编码”路径不同，高级脑强调由本人选择材料、设计规则，再以确定性计算复现结果。这是不同于 BIP39 的另一种安全模型：减少对钱包软件内部随机数源的依赖，把材料、规则与复现能力掌握在自己手中。</p>
-<div class="deterministic-note"><strong data-zh="确定性不等于可预测性；不依赖临时随机数，仍然可以做到工程安全。" data-en="Determinism does not mean predictability. Engineering security is still achievable without relying on runtime randomness.">确定性不等于可预测性；不依赖临时随机数，仍然可以做到工程安全。</strong><span data-zh="高级脑强调在生成阶段使用预先确定的材料与规则，减少对每次运行时临时随机数来源的依赖。但初始材料是否足够难猜、规则 F 是否保密、实现是否正确、设备是否可信，以及备份能否恢复，仍然决定实际安全。" data-en="BrainWallet emphasizes using predefined material and rules during generation, reducing reliance on a fresh random-number source each time the tool runs. Actual security still depends on whether the initial material is difficult enough to guess, whether rule F remains secret, whether the implementation is correct, whether the device is trustworthy, and whether backups can be restored.">高级脑强调在生成阶段使用预先确定的材料与规则，减少对每次运行时临时随机数来源的依赖。但初始材料是否足够难猜、规则 F 是否保密、实现是否正确、设备是否可信，以及备份能否恢复，仍然决定实际安全。</span></div>
-</section>
-<section class="opensource" aria-labelledby="opensourceTitle">
-<div class="section-head"><h2 id="opensourceTitle" data-zh="开源项目与独立审查" data-en="Open Source & Independent Review">开源项目与独立审查</h2><p data-zh="源码公开 · 可下载 · 可自行检查" data-en="Source code available · Downloadable · Open to independent inspection">源码公开 · 可下载 · 可自行检查</p></div>
-<p class="opensource-intro" data-zh="工具不要求使用者盲目信任某个网站。你可以查看源码、保存 HTML 文件，在适合的环境中独立检查和运行。开源仓库是源码与版本记录入口；实际使用前仍应核对所下载文件的来源和完整性。" data-en="These tools do not ask you to blindly trust a website. You can inspect the source code, save the HTML files, and review and run them independently in an appropriate environment. The GitHub repositories provide access to source code and version history; before use, you should still verify the origin and integrity of the files you download.">工具不要求使用者盲目信任某个网站。你可以查看源码、保存 HTML 文件，在适合的环境中独立检查和运行。开源仓库是源码与版本记录入口；实际使用前仍应核对所下载文件的来源和完整性。</p>
-<div class="repo-grid">
-<a class="repo" href="https://github.com/btcdage2000/BrainWalletGenerator" target="_blank" rel="noopener noreferrer"><span><strong>BrainWalletGenerator</strong><small>github.com/btcdage2000/BrainWalletGenerator</small></span><span class="repo-action" data-zh="查看生成器源码 ↗" data-en="View generator source ↗">查看生成器源码 ↗</span></a>
-<a class="repo" href="https://github.com/btcdage2000/BrainWalletSigner" target="_blank" rel="noopener noreferrer"><span><strong>BrainWalletSigner</strong><small>github.com/btcdage2000/BrainWalletSigner</small></span><span class="repo-action" data-zh="查看签名器源码 ↗" data-en="View signer source ↗">查看签名器源码 ↗</span></a>
-</div>
-</section>
 <section aria-labelledby="toolsTitle">
 <div class="section-head"><h2 id="toolsTitle" data-zh="工具列表" data-en="Tools">工具列表</h2><p data-zh="三个独立 HTML · 无需安装" data-en="3 standalone HTML tools · No installation required">三个独立 HTML · 无需安装</p></div>
 <div class="tools">
-<a class="tool" href="./BrainWalletGenerator_V0.2.1.html" target="_blank" rel="noopener noreferrer">
-<div class="tool-top"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.3 7.7 7.7 4.4 7.7-4.4M12 12.2V21M8 5.3l8 4.5"/></svg></span><span class="version">V0.2.1</span></div>
+<a class="tool" href="./BrainWalletGenerator.html" target="_blank" rel="noopener noreferrer">
+<div class="tool-top"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.3 7.7 7.7 4.4 7.7-4.4M12 12.2V21M8 5.3l8 4.5"/></svg></span><span class="version">V0.2.2</span></div>
 <h3 data-zh="高级脑钱包地址生成工具" data-en="BrainWallet Address Generator">高级脑钱包地址生成工具</h3><div class="english">Brain Wallet Address Generator</div>
 <p class="desc" data-zh="生成并查看高级脑钱包地址与相关密钥信息。工具以本地方式运行，不向服务器发送输入内容。" data-en="Generate and inspect BrainWallet addresses and the associated key information. The tool runs locally and does not send input data to a server.">生成并查看高级脑钱包地址与相关密钥信息。工具以本地方式运行，不向服务器发送输入内容。</p>
 <div class="tags"><span class="tag local" data-zh="本地运行" data-en="Runs locally">本地运行</span><span class="tag" data-zh="单文件 HTML" data-en="Single-file HTML">单文件 HTML</span><span class="tag" data-zh="无网络请求" data-en="No network requests">无网络请求</span></div>
 <div class="open"><span data-zh="打开工具" data-en="Open tool">打开工具</span><span class="arrow">→</span></div>
 </a>
 <a class="tool" href="./BrainWallet_Online_Transaction_Builder.html" target="_blank" rel="noopener noreferrer">
-<div class="tool-top"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4M7 13h2m4-3 2 2 3-4M13 16h4"/></svg></span><span class="version">V0.2.6</span></div>
+<div class="tool-top"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4M7 13h2m4-3 2 2 3-4M13 16h4"/></svg></span><span class="version">V0.3.4</span></div>
 <h3 data-zh="高级脑在线交易构建工具" data-en="BrainWallet Online Transaction Builder">高级脑在线交易构建工具</h3><div class="english">BrainWallet Online Transaction Builder</div>
 <p class="desc" data-zh="使用观察地址查询余额与 UTXO，在需要支出时构建 PSBT；随后交由离线签名工具完成签署，并返回核验及广播。" data-en="When spending is necessary, use watch-only addresses to query balances and UTXOs and build a PSBT. Then sign it with the offline signer, return online, verify the signed transaction, and broadcast.">使用观察地址查询余额与 UTXO，在需要支出时构建 PSBT；随后交由离线签名工具完成签署，并返回核验及广播。</p>
 <div class="tags"><span class="tag online" data-zh="需要联网" data-en="Internet required">需要联网</span><span class="tag" data-zh="观察钱包" data-en="Watch-only wallet">观察钱包</span><span class="tag" data-zh="PSBT 构建" data-en="PSBT construction">PSBT 构建</span></div>
 <div class="open"><span data-zh="打开工具" data-en="Open tool">打开工具</span><span class="arrow">→</span></div>
 </a>
 <a class="tool" href="./Bitcoin_Offline_Transaction_Signer.html" target="_blank" rel="noopener noreferrer">
-<div class="tool-top"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3M3 3l3 3m15-3-3 3"/></svg></span><span class="version">V0.8.18</span></div>
+<div class="tool-top"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3M3 3l3 3m15-3-3 3"/></svg></span><span class="version">V0.8.20</span></div>
 <h3 data-zh="比特币离线交易签名工具" data-en="Bitcoin Offline Transaction Signer">比特币离线交易签名工具</h3><div class="english">Bitcoin Offline Transaction Signer</div>
 <p class="desc" data-zh="在可信的断网设备上导入待签交易，核对付款信息并完成本地签名。签名过程不连接网络。" data-en="Import a transaction to be signed on a trusted, offline device, review the payment details, and sign locally. The signing process does not connect to the internet.">在可信的断网设备上导入待签交易，核对付款信息并完成本地签名。签名过程不连接网络。</p>
 <div class="tags"><span class="tag local" data-zh="离线签名" data-en="Offline signing">离线签名</span><span class="tag" data-zh="单文件 HTML" data-en="Single-file HTML">单文件 HTML</span><span class="tag" data-zh="断网使用" data-en="Use offline">断网使用</span></div>
@@ -100,18 +95,58 @@
 </div>
 <div class="security"><strong data-zh="安全提醒：" data-en="Security reminder: ">安全提醒：</strong><span data-zh="高级脑钱包的秘密信息决定资金控制权。请使用足够强且不可猜测的秘密信息，并通过安全方式备份；绝不要在联网设备或在线交易构建工具中输入助记词、私钥或 WIF。离线签名前，务必独立核对收款地址、金额、找零和矿工费。" data-en="The secret information used by your BrainWallet determines control of your funds. Use strong, hard-to-guess secret material and back it up securely. Never enter a seed phrase, private key, or WIF on an internet-connected device or in the online transaction builder. Before signing offline, independently verify the destination address, amount, change output, and transaction fee.">高级脑钱包的秘密信息决定资金控制权。请使用足够强且不可猜测的秘密信息，并通过安全方式备份；绝不要在联网设备或在线交易构建工具中输入助记词、私钥或 WIF。离线签名前，务必独立核对收款地址、金额、找零和矿工费。</span></div>
 </section>
-<footer class="footer"><div><span data-zh="© 2026 达哥（@btcdage） · BrainWallet Bitcoin Tools" data-en="© 2026 Da Ge (@btcdage) · BrainWallet Bitcoin Tools">© 2026 达哥（@btcdage） · BrainWallet Bitcoin Tools</span></div><div class="footer-right"><a href="https://btcdage.rf.gd/" target="_blank" rel="noopener noreferrer" data-zh="囤饼之道官网" data-en="The HODL Way Official Website">囤饼之道官网</a>　·　<span data-zh="独立 HTML 工具 · GitHub Pages" data-en="Standalone HTML tools · GitHub Pages">独立 HTML 工具 · GitHub Pages</span><div class="source-links"><a href="https://github.com/btcdage2000/BrainWalletGenerator" target="_blank" rel="noopener noreferrer">BrainWalletGenerator</a><a href="https://github.com/btcdage2000/BrainWalletSigner" target="_blank" rel="noopener noreferrer">BrainWalletSigner</a></div></div></footer>
+<section class="hodl-banner" aria-label="HODL principle">
+  <div class="hodl-mark" aria-hidden="true">₿</div>
+  <div class="hodl-copy">
+    <div class="hodl-kicker" data-zh="核心理念 · HODL" data-en="THE CORE PRINCIPLE · HODL">核心理念 · HODL</div>
+    <h2 data-zh="先囤币，少动币。" data-en="Accumulate Bitcoin. Move it sparingly.">先囤币，少动币。</h2>
+    <p data-zh="先用高级脑工具生成钱包地址，再把 BTC 转入该地址长期持有。在线交易构建不是日常操作入口；只有真正需要花费时，才进入构建、离线签名和广播流程。" data-en="First, use the BrainWallet tools to generate a wallet address. Then transfer BTC to that address and hold it for the long term. Online transaction building is not part of routine use; proceed to transaction building, offline signing, and broadcast only when you genuinely need to spend.">先用高级脑工具生成钱包地址，再把 BTC 转入该地址长期持有。在线交易构建不是日常操作入口；只有真正需要花费时，才进入构建、离线签名和广播流程。</p>
+  </div>
+  <div class="hodl-word" aria-hidden="true">HODL</div>
+</section>
+
+
+
+<section class="philosophy" aria-labelledby="philosophyTitle">
+<div class="section-head"><h2 id="philosophyTitle" data-zh="人饼合一：把密钥主权掌握在自己手中" data-en="Human–Bitcoin Unity: Keep Control of Your Own Keys">人饼合一：把密钥主权掌握在自己手中</h2><p data-zh="个人材料 · 秘密规则 · 确定性计算" data-en="Personal source material · Secret rules · Deterministic computation">个人材料 · 秘密规则 · 确定性计算</p></div>
+<p class="philosophy-lead" data-zh="高级脑关注的，不只是怎样生成一个地址，而是谁掌握生成秘密的材料、规则和复现能力。使用者自主选择长期理解和掌握的信息指针 x，设计并保管自己的秘密规则 F，再通过公开、可检查的确定性计算得到结果。工具负责忠实执行步骤；真正需要长期掌握的，是人自己的材料、规则与责任。" data-en="The BrainWallet approach is about more than generating an address. It asks who controls the material, the rules, and the ability to reproduce the secret. Users choose information pointers x that they understand and can retain over time, design and safeguard their own secret rules F, and use public, inspectable deterministic computation to derive the result. The tool faithfully carries out the steps; the material, rules, and responsibility remain with the individual.">高级脑关注的，不只是怎样生成一个地址，而是谁掌握生成秘密的材料、规则和复现能力。使用者自主选择长期理解和掌握的信息指针 x，设计并保管自己的秘密规则 F，再通过公开、可检查的确定性计算得到结果。工具负责忠实执行步骤；真正需要长期掌握的，是人自己的材料、规则与责任。</p>
+<div class="principles">
+<article class="principle"><div class="principle-index">01 / HUMAN</div><h3 data-zh="人：选择自己的信息指针" data-en="The Individual: Choose Your Own Information Pointers">人：选择自己的信息指针</h3><p data-zh="材料来自本人真正理解、能够长期记忆或可靠保存的内容。它不是简单地把生日、姓名等公开信息直接当作密码，而是由使用者审慎选择、组合并保护自己的秘密材料。" data-en="The source material should come from information you genuinely understand and can remember over time or preserve securely. Rather than using public facts such as birthdays or names directly as passwords, you carefully select, combine, and protect your own secret material.">材料来自本人真正理解、能够长期记忆或可靠保存的内容。它不是简单地把生日、姓名等公开信息直接当作密码，而是由使用者审慎选择、组合并保护自己的秘密材料。</p></article>
+<article class="principle"><div class="principle-index">02 / RULES</div><h3 data-zh="规则：F 由自己设计并掌握" data-en="Rules: Design and Control Your Own F">规则：F 由自己设计并掌握</h3><p data-zh="F 可以规定材料来源、编码方式、组合顺序、迭代过程和其他确定性步骤。规则应当能够被本人准确记录、理解和复现，同时避免泄露给无关的人。" data-en="F can specify where the material comes from, how it is encoded, the order in which it is combined, the iteration process, and other deterministic steps. You should be able to record, understand, and reproduce the rules accurately while keeping them from unauthorized disclosure.">F 可以规定材料来源、编码方式、组合顺序、迭代过程和其他确定性步骤。规则应当能够被本人准确记录、理解和复现，同时避免泄露给无关的人。</p></article>
+<article class="principle"><div class="principle-index">03 / COMPUTATION</div><h3 data-zh="计算：固定输入，稳定复现" data-en="Computation: Fixed Inputs, Reproducible Results">计算：固定输入，稳定复现</h3><p data-zh="当材料与规则确定后，同样的输入经过同样的步骤会得到同样的结果。SHA-256 等公开算法提供可独立实现和核验的计算基础。" data-en="Once the material and rules are fixed, the same inputs processed through the same steps always produce the same result. Public algorithms such as SHA-256 provide a computational foundation that can be independently implemented and verified.">当材料与规则确定后，同样的输入经过同样的步骤会得到同样的结果。SHA-256 等公开算法提供可独立实现和核验的计算基础。</p><span class="formula">K = SHA-256(F(x))</span></article>
+</div>
+<p class="manifesto" data-zh="I COME, I SEE, I HODL. 先理解规则，再掌握密钥；先建立自己的安全体系，再对自己的资产负责。" data-en="I COME, I SEE, I HODL. Understand the rules before taking control of your keys. Build your own security framework, and take responsibility for your assets.">I COME, I SEE, I HODL. 先理解规则，再掌握密钥；先建立自己的安全体系，再对自己的资产负责。</p>
+<p class="philosophy-lead" style="margin-top:14px;font-size:12px" data-zh="与常见的“随机熵生成 → 助记词编码”路径不同，高级脑强调由本人选择材料、设计规则，再以确定性计算复现结果。这是不同于 BIP39 的另一种信任模型：减少对钱包软件内部随机数源的依赖，把材料、规则与复现能力掌握在自己手中。" data-en="Unlike the common “random entropy generation → mnemonic encoding” approach, BrainWallet emphasizes choosing the source material and designing the rules yourself, then reproducing the result through deterministic computation. This represents a trust model different from BIP39: reducing reliance on the random-number source built into wallet software and keeping the material, rules, and ability to reproduce the result under your own control.">与常见的“随机熵生成 → 助记词编码”路径不同，高级脑强调由本人选择材料、设计规则，再以确定性计算复现结果。这是不同于 BIP39 的另一种安全模型：减少对钱包软件内部随机数源的依赖，把材料、规则与复现能力掌握在自己手中。</p>
+<div class="deterministic-note"><strong data-zh="确定性不等于可预测性；不依赖临时随机数，仍然可以做到工程安全。" data-en="Determinism does not mean predictability. Engineering security is still achievable without relying on runtime randomness.">确定性不等于可预测性；不依赖临时随机数，仍然可以做到工程安全。</strong><span data-zh="高级脑强调在生成阶段使用预先确定的材料与规则，减少对每次运行时临时随机数来源的依赖。但初始材料是否足够难猜、规则 F 是否保密、实现是否正确、设备是否可信，以及备份能否恢复，仍然决定实际安全。" data-en="BrainWallet emphasizes using predefined material and rules during generation, reducing reliance on a fresh random-number source each time the tool runs. Actual security still depends on whether the initial material is difficult enough to guess, whether rule F remains secret, whether the implementation is correct, whether the device is trustworthy, and whether backups can be restored.">高级脑强调在生成阶段使用预先确定的材料与规则，减少对每次运行时临时随机数来源的依赖。但初始材料是否足够难猜、规则 F 是否保密、实现是否正确、设备是否可信，以及备份能否恢复，仍然决定实际安全。</span></div>
+</section>
+<section class="opensource" aria-labelledby="opensourceTitle">
+<div class="section-head"><h2 id="opensourceTitle" data-zh="开源项目与独立审查" data-en="Open Source & Independent Review">开源项目与独立审查</h2><p data-zh="源码公开 · 可下载 · 可自行检查" data-en="Source code available · Downloadable · Open to independent inspection">源码公开 · 可下载 · 可自行检查</p></div>
+<p class="opensource-intro" data-zh="工具不要求使用者盲目信任某个网站。你可以查看源码、保存 HTML 文件，在适合的环境中独立检查和运行。开源仓库是源码与版本记录入口；实际使用前仍应核对所下载文件的来源和完整性。" data-en="These tools do not ask you to blindly trust a website. You can inspect the source code, save the HTML files, and review and run them independently in an appropriate environment. The GitHub repositories provide access to source code and version history; before use, you should still verify the origin and integrity of the files you download.">工具不要求使用者盲目信任某个网站。你可以查看源码、保存 HTML 文件，在适合的环境中独立检查和运行。开源仓库是源码与版本记录入口；实际使用前仍应核对所下载文件的来源和完整性。</p>
+<div class="repo-grid">
+<a class="repo" href="https://github.com/btcdage2000/BrainWalletGenerator" target="_blank" rel="noopener noreferrer"><span><strong>BrainWalletGenerator</strong><small>github.com/btcdage2000/BrainWalletGenerator</small></span><span class="repo-action" data-zh="查看生成器源码 ↗" data-en="View generator source ↗">查看生成器源码 ↗</span></a>
+<a class="repo" href="https://github.com/btcdage2000/BrainWalletSigner" target="_blank" rel="noopener noreferrer"><span><strong>BrainWalletSigner</strong><small>github.com/btcdage2000/BrainWalletSigner</small></span><span class="repo-action" data-zh="查看签名器源码 ↗" data-en="View signer source ↗">查看签名器源码 ↗</span></a>
+</div>
+</section>
+
+
+<footer class="bw-footer"><div class="bw-footer-meta"><strong data-zh="© 2026 达哥（@btcdage） · BrainWallet Bitcoin Tools" data-en="© 2026 Da Ge (@btcdage) · BrainWallet Bitcoin Tools">© 2026 达哥（@btcdage） · BrainWallet Bitcoin Tools</strong><span>BrainWallet Bitcoin Tools · V1.1.2</span><div class="bw-footer-links"><a href="https://btcdage.rf.gd/" target="_blank" rel="noopener noreferrer" data-zh="囤饼之道官网 · btcdage.rf.gd" data-en="Official website · btcdage.rf.gd">囤饼之道官网 · btcdage.rf.gd</a><a href="https://btcdage2011.github.io/" target="_blank" rel="noopener noreferrer" data-zh="镜像网站 · btcdage2011.github.io" data-en="Mirror website · btcdage2011.github.io">镜像网站 · btcdage2011.github.io</a><a href="https://github.com/btcdage2000/BrainWalletGenerator" target="_blank" rel="noopener noreferrer" data-zh="BrainWalletGenerator" data-en="BrainWalletGenerator">BrainWalletGenerator</a><a href="https://github.com/btcdage2000/BrainWalletSigner" target="_blank" rel="noopener noreferrer" data-zh="BrainWalletSigner" data-en="BrainWalletSigner">BrainWalletSigner</a></div><small data-zh="独立 HTML 工具 · 可直接查看源码" data-en="Standalone HTML tools · Inspect source directly">独立 HTML 工具 · 可直接查看源码</small></div><div class="bw-footer-action"><button type="button" class="bw-control" id="bwDownload" data-zh="下载本页面 HTML 到本地" data-en="Download this HTML page">下载本页面 HTML 到本地</button></div></footer>
 </main>
 <script>
 (()=>{
  const btn=document.getElementById('languageToggle');
+ const themeBtn=document.getElementById('bwTheme');
+ const clean='<!doctype html>\n'+document.documentElement.outerHTML;
+ let theme='dark';try{if(localStorage.getItem('brainwallet_tools_theme')==='light')theme='light';}catch{}
+ function paintTheme(){document.documentElement.dataset.theme=theme;themeBtn.textContent=theme==='dark'?(lang==='zh'?'☀ 明亮':'☀ Light'):(lang==='zh'?'☾ 暗色':'☾ Dark');}
+ themeBtn.onclick=()=>{theme=theme==='dark'?'light':'dark';paintTheme();try{localStorage.setItem('brainwallet_tools_theme',theme);}catch{}};
+ document.getElementById('bwDownload').onclick=()=>{const url=URL.createObjectURL(new Blob([clean],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='index.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);};
  const nodes=[...document.querySelectorAll('[data-zh][data-en]')];
  let lang='zh';
  try{const saved=localStorage.getItem('brainwallet_tools_lang');if(saved==='en'||saved==='zh')lang=saved;}catch{}
  function apply(){
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   for(const node of nodes)node.textContent=node.getAttribute('data-'+lang);
-  btn.textContent=lang==='zh'?'English':'中文';
+  btn.textContent=lang==='zh'?'English':'中文';paintTheme();
   btn.setAttribute('aria-label',lang==='zh'?'Switch language':'切换语言');
   document.title=lang==='zh'?'高级脑 · Bitcoin 工具中心':'BrainWallet · Bitcoin Tools Hub';
   try{localStorage.setItem('brainwallet_tools_lang',lang);}catch{}
